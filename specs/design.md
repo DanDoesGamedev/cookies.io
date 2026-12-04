@@ -4,7 +4,7 @@
 
 | Status | Size | Players | Stack | Based on |
 |---|---|---|---|---|
-| Do first | evening | solo | Vanilla HTML/CSS/JS, one page, no canvas | Dark-pattern UI parody; *The Password Game*, *User Inyerface* |
+| Active | evening | solo | Vanilla HTML/CSS/JS, one page, no canvas | Dark-pattern UI parody; *The Password Game*, *User Inyerface* |
 
 **Kill if:** the first three traps aren't funny inside 5 minutes, or level 3 has no puzzle.
 
@@ -86,14 +86,14 @@ Fake brands must be **invented**. No real companies.
 
 | Issue | Status |
 |---|---|
-| MVP | Do first |
-| Trap: 'Reject' moves | Do first |
-| Trap: newsletter popup that multiplies | Next |
-| Trap: unsubscribe maze | Next |
-| Fake chatbot level | Next |
-| Fake loading bars that lie | Next |
-| Speedrun timer, daily seed, share | Later |
-| Accessibility pass | Later |
+| MVP | Active |
+| Trap: 'Reject' moves | Active |
+| Trap: newsletter popup that multiplies | Pending |
+| Trap: unsubscribe maze | Pending |
+| Fake chatbot level | Pending |
+| Fake loading bars that lie | Pending |
+| Speedrun timer, daily seed, share | Not planned |
+| Accessibility pass | Not planned |
 
 ## 7. Inspiration
 

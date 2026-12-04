@@ -1,12 +1,12 @@
-# GAME NAME — Design
+# Cookies — Design
 
-> **One line:** what the player does, and why it's fun.
+> **One line:** A fake website that won't let you leave. Cookie banners, popups and "are you sure?" loops are the puzzles. Find the real exit.
 
 | Status | Size | Players | Stack | Based on |
 |---|---|---|---|---|
-| wip | evening / weekend | solo / hotseat / online | Vanilla JS + canvas | Game A, Game B |
+| Do first | evening | solo | Vanilla HTML/CSS/JS, one page, no canvas | Dark-pattern UI parody; *The Password Game*, *User Inyerface* |
 
-**Kill if:** the test that tells you to stop, in one sentence.
+**Kill if:** the first three traps aren't funny inside 5 minutes, or level 3 has no puzzle.
 
 ---
 
@@ -14,71 +14,100 @@
 
 ```mermaid
 flowchart LR
-  A[Start] --> B[Player acts] --> C[Game reacts] --> D{Win or lose?}
-  D -- no --> B
-  D -- yes --> E[Score / restart]
+  L[Load fake page] --> T[Trap blocks you]
+  T --> P[Read, poke, find the trick]
+  P --> X{Escaped?}
+  X -- no --> T
+  X -- yes --> N{Last page?}
+  N -- no --> L
+  N -- yes --> W[Fake 'thanks for accepting all cookies' + your time]
 ```
 
-- **Hook:** the one rule that makes this different
-- **Fail state:** how you lose
-- **Win state:** how you win
+- **Hook:** the game *is* a website, so the UI is the level. No art and no engine, and it's shareable by link.
+- **Fail state:** none. You just lose time (the timer is the score).
+- **Win state:** reach the real exit.
 
 ## 2. Rules
 
-### Turn / frame
-- Bullet per rule. Short.
+### Pages and traps
+- The game is a run of **pages**. Each page has **1–2 traps** standing between you and the "Continue" link.
+- A trap is a component with a **trick**: one thing that disables it (a hidden toggle, waiting, reading the small print, keyboard instead of mouse...).
+- Traps must be **fair**: the trick is visible on screen, just disguised.
 
-### Edge cases
-- What happens when two rules collide
+### Rules for writing traps
+- **Funny first.** If the copy isn't funny, cut the trap.
+- **Annoying, not broken.** Never block keyboard focus or screen readers outright (see the accessibility issue).
+- **One idea per trap.** No trap needs a second trap to make sense.
+
+### Timer
+- Starts on first click and stops at the exit. **Copy your time** produces a shareable line.
 
 ## 3. Content as data
 
-Everything the player meets is a row in `data/*.json`. Logic reads rows; it never hard-codes them.
-
 | File | One row is | Key fields |
 |---|---|---|
-| `data/things.json` | one thing | `id`, `name`, ... |
+| `data/traps.json` | a trap | `id`, `type`, `copy`, `trick`, `params` |
+| `data/pages.json` | a page | `id`, `title`, `fake_brand`, `traps[]`, `next` |
+
+`type` names a small JS component (banner, popup, form, loader, chat). New traps of an existing type are **data only**.
 
 ```json
-{ "id": "example", "name": "Example" }
+{ "id": "reject_runs", "type": "banner",
+  "copy": "We value your privacy (a lot) (financially)",
+  "trick": "tab_to_reject",
+  "params": { "flee_px": 120, "toggles": 40 } }
 ```
 
 ### Tunables (`data/tunables.json`)
 
-| Key | Meaning | Start value |
+| Key | Meaning | Start |
 |---|---|---|
-| `example_speed` | how fast things move | 1.0 |
+| `flee_distance_px` | how far the Reject button runs | 120 |
+| `popup_multiply` | popups spawned per close | 2 |
+| `fake_load_ms` | fake loading bar duration | 4000 |
 
 ## 4. Screens
 
 ```mermaid
 flowchart LR
-  T[Title] --> P[Play] --> R[Result] --> T
+  S[Fake landing 'BestNews™'] --> P1[Page 1] --> P2[Page 2] --> P3[Page 3] --> P4[Page 4] --> P5[Page 5] --> E[Exit + time]
 ```
+
+Fake brands must be **invented**. No real companies.
 
 ## 5. MVP (first build)
 
-- [ ] Smallest playable thing
-- [ ] ...
+- [ ] One HTML file, 5 fake pages, routed by hash (`#p1`...)
+- [ ] Traps loaded from `traps.json`: consent banner with 40 toggles, close button that runs away, captcha that never passes (the trick is the audio link)
+- [ ] Win = real exit; ends on fake "thanks for accepting all cookies"
+- [ ] Timer + copy-your-time button
 
 ## 6. Roadmap
 
-One issue = one thing. Order is a suggestion.
-
-| # | Issue | Status |
-|---|---|---|
-| | MVP | Do first |
+| Issue | Status |
+|---|---|
+| MVP | Do first |
+| Trap: 'Reject' moves | Do first |
+| Trap: newsletter popup that multiplies | Next |
+| Trap: unsubscribe maze | Next |
+| Fake chatbot level | Next |
+| Fake loading bars that lie | Next |
+| Speedrun timer, daily seed, share | Later |
+| Accessibility pass | Later |
 
 ## 7. Inspiration
 
-From the source notes (brain `projects/gamedev/`). Short quotes only.
-
-- **Note:** `note.md` — what it adds
-- **Prior art:** games that do something similar, and what to take or avoid
+- **`cookies.md` (2021)** and the **2021 Phone Note Dump**, both a single line: *"Get lost inside a website that won't let you go — a ui driven game."* The win condition and trap list are suggestions, not from the note.
+- **Prior art:**
+  - **User Inyerface (Bart Bonte):** the closest thing. Read it to *avoid* duplicating its gags.
+  - **The Password Game (Neal Agarwal):** escalating rules in a single page. A good model for pacing.
+  - **Real dark patterns:** confirmshaming, roach-motel unsubscribe, pre-ticked boxes. These are a free joke bank.
 
 ## 8. Open questions
 
-- [ ] Question → who/what decides it (playtest, Dan, data)
+- [ ] Is there a story (escaping "the algorithm"?) or are the jokes enough? → first playtest
+- [ ] Daily seed: do traps shuffle per day, or only their parameters? → after MVP
+- [ ] Mobile: touch breaks hover-based traps. Support it or show "desktop only"? → Dan
 
 ---
 

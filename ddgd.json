@@ -1,7 +1,7 @@
 {
-  "title": "New Game",
-  "tag": "Genre · browser",
-  "detail": "One sentence that sells the game on the hub card.",
+  "title": "Cookies",
+  "tag": "UI puzzle · browser",
+  "detail": "A fake website that won't let you leave. Cookie banners and popups are the puzzles.",
   "status": "wip",
   "order": 100
 }

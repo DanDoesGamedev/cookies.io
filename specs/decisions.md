@@ -5,3 +5,12 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | Date | Decision | Why | Supersedes |
 |---|---|---|---|
 | 2026-12-04 | Repo created from the hub epic; design plan in `design.md` | Do-first shortlist (Dec 2026) | |
+| 2026-12-05 | #2 MVP engine: plain DOM (no canvas), hash routing `#p1`..`#p5`, `#exit`; you can't skip ahead by editing the URL (bounces back with a toast) | The game is a website, so the UI is the level | |
+| 2026-12-05 | Three trap types: `banner` (trick `master_toggle`), `popup` (trick `corner_the_x`), `captcha` (trick `audio_link`). Type + trick must match; the engine logs a console error otherwise | One idea per trap; new traps of an existing type are JSON rows | |
+| 2026-12-05 | Toggle banner: 40 switches, every 5th one you turn off switches another back on; the real way out is the grey "object to all" switch at the bottom. "Accept all" resets the banner | Fair (visible) trick; accepting costs time, not progress | |
+| 2026-12-05 | Runaway X: flees the pointer inside the popup, slides along walls, gives up in a corner. It starts in the top-right corner, so it escapes the first time anyway | Herding it is the puzzle; a straight grab never works | |
+| 2026-12-05 | Captcha audio challenge has no audio: it asks you to say "I am not a robot" out loud and trusts you | Funnier and cheaper than speech synthesis; works on every device | |
+| 2026-12-05 | Touch: all three MVP tricks work by touch as-is (tap the master switch, herd the X by tapping near it, tap the audio link) | Dan chose touch-specific tricks per trap where needed | |
+| 2026-12-05 | Known gap: the runaway X ignores keyboard presses (toast joke instead). Breaks the "never block keyboard" rule for that trap only; fix in #9 | Otherwise Tab+Enter beats every popup | |
+| 2026-12-05 | `test/play.py` (Python Playwright) plays the full run on desktop and a 390x844 touch phone. Not in CI yet (CI only runs `npm test`) | Keeps the repo free of a Node toolchain for now | |
+| 2026-12-05 | Page 5 reuses the `captcha_cookies` row | MVP; a second captcha row is a data-only follow-up | |

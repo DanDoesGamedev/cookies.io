@@ -77,16 +77,16 @@ Fake brands must be **invented**. No real companies.
 
 ## 5. MVP (first build)
 
-- [ ] One HTML file, 5 fake pages, routed by hash (`#p1`...)
-- [ ] Traps loaded from `traps.json`: consent banner with 40 toggles, close button that runs away, captcha that never passes (the trick is the audio link)
-- [ ] Win = real exit; ends on fake "thanks for accepting all cookies"
-- [ ] Timer + copy-your-time button
+- [x] One HTML file, 5 fake pages, routed by hash (`#p1`...)
+- [x] Traps loaded from `traps.json`: consent banner with 40 toggles, close button that runs away, captcha that never passes (the trick is the audio link)
+- [x] Win = real exit; ends on fake "thanks for accepting all cookies"
+- [x] Timer + copy-your-time button
 
 ## 6. Roadmap
 
 | Issue | Status |
 |---|---|
-| MVP | Active |
+| MVP | Done |
 | Trap: 'Reject' moves | Active |
 | Trap: newsletter popup that multiplies | Pending |
 | Trap: unsubscribe maze | Pending |

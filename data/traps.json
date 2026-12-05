@@ -1,0 +1,89 @@
+[
+  {
+    "id": "consent_40",
+    "type": "banner",
+    "trick": "master_toggle",
+    "copy": {
+      "title": "We value your privacy (a lot) (financially)",
+      "body": "We and our 40 trusted partners would like to store cookies on your device, in your device, and near your device.",
+      "small_print": "Scroll down for more choices. Please don't.",
+      "accept": "Accept all",
+      "save": "Save my choices",
+      "master": "Object to all legitimate interests (if you really must)",
+      "accept_toast": "Wonderful! 40 cookies are on their way 🍪 Let's start again.",
+      "relapse_toast": "{name} has a legitimate interest and switched itself back on."
+    },
+    "params": { "toggles": 40, "list": "partners" }
+  },
+  {
+    "id": "partners_12",
+    "type": "banner",
+    "trick": "master_toggle",
+    "copy": {
+      "title": "Your choices have expired",
+      "body": "Your cookie choices from the last page are older than 4 seconds. Please choose again. We've picked for you to save time.",
+      "small_print": "Only 12 partners this time. You're welcome.",
+      "accept": "Fine, accept all",
+      "save": "Save (again)",
+      "master": "Object to everything, forever (until the next page)",
+      "accept_toast": "Lovely. Now let's do it properly 🍪",
+      "relapse_toast": "{name} missed you and came back."
+    },
+    "params": { "toggles": 12, "list": "partners" }
+  },
+  {
+    "id": "ad_runaway",
+    "type": "popup",
+    "trick": "corner_the_x",
+    "copy": {
+      "title": "🎉 Congratulations!",
+      "body": "You are our 1,000,000th visitor this minute. Claim your FREE commemorative cookie jar now!",
+      "cta": "CLAIM MY JAR",
+      "cta_toast": "Jar claimed! It will arrive in 6–8 business decades.",
+      "small_print": "Our close button is shy. It's never been good at corners.",
+      "close_label": "Close",
+      "keyboard_toast": "Nice try, keyboard wizard. This one only fears corners."
+    },
+    "params": { "width": 420, "height": 340 }
+  },
+  {
+    "id": "ad_runaway_small",
+    "type": "popup",
+    "trick": "corner_the_x",
+    "copy": {
+      "title": "Wait! Before you go...",
+      "body": "Have you considered not going? Stay for 3 more recipes about the author's childhood.",
+      "cta": "YES, MORE CHILDHOOD",
+      "cta_toast": "Chapter 1: It was a cold autumn morning in the oven...",
+      "small_print": "Psst: the X still hates corners. Smaller box, though.",
+      "close_label": "Close",
+      "keyboard_toast": "The keyboard won't save you here. Corners will."
+    },
+    "params": { "width": 330, "height": 280 }
+  },
+  {
+    "id": "captcha_cookies",
+    "type": "captcha",
+    "trick": "audio_link",
+    "copy": {
+      "title": "Please verify you're human",
+      "verify": "Verify",
+      "fail": "Please try again.",
+      "audio_link": "🔊 Audio challenge",
+      "audio_body": "Please say “I am not a robot” out loud. We'll trust you.",
+      "audio_button": "I said it",
+      "pass_toast": "Thank you, human. Your voice has been shared with 40 partners."
+    },
+    "params": {
+      "tiles": ["🍪", "🥠", "🧁", "🍩", "🍘", "🥐", "🍪", "🧇", "🍰", "🥨", "🍪", "🥯"],
+      "prompts": [
+        "Select all squares with cookies",
+        "Select all squares with a cookie. A fortune cookie is not a cookie.",
+        "Select all squares with a cookie's feelings",
+        "Select all squares that would accept all cookies",
+        "Select all squares. No, the other ones.",
+        "Select the square you'd save in a fire"
+      ]
+    }
+  }
+]

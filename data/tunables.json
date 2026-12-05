@@ -1,4 +1,12 @@
 {
   "background": "#070b18",
-  "accent": "#22d3ee"
+  "accent": "#22d3ee",
+  "flee_distance_px": 120,
+  "flee_step_px": 60,
+  "flee_transition_ms": 110,
+  "touch_flee_delay_ms": 70,
+  "toggle_relapse_every": 5,
+  "captcha_fail_ms": 700,
+  "toast_ms": 2400,
+  "timer_tick_ms": 250
 }

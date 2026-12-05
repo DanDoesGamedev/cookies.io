@@ -1,0 +1,57 @@
+[
+  {
+    "id": "p1",
+    "fake_brand": "BestNews™",
+    "title": "Local Man Reads Entire Terms and Conditions, Is Fine",
+    "byline": "By Staff Writer · 4 min read · 11 trackers",
+    "body": [
+      "A local man has become the first person in recorded history to read an entire set of terms and conditions. Witnesses say he is “fine, mostly”.",
+      "“Clause 48 says they own my thumbs,” he told reporters, before agreeing to a newsletter.",
+      "Experts warn the habit could spread."
+    ],
+    "traps": ["consent_40"]
+  },
+  {
+    "id": "p2",
+    "fake_brand": "BestNews™",
+    "title": "Scientists Confirm Every Website Is Now One Popup",
+    "byline": "By Our Science Desk · 2 min read · 19 trackers",
+    "body": [
+      "Researchers at an unnamed institute have confirmed that the modern website has fully evolved into a single popup with a paragraph behind it.",
+      "“The paragraph is vestigial,” said one scientist. “Like an appendix, or a Reject button.”"
+    ],
+    "traps": ["ad_runaway"]
+  },
+  {
+    "id": "p3",
+    "fake_brand": "Definitely Human Ltd",
+    "title": "One Quick Check Before You Continue",
+    "byline": "Security partner of BestNews™ · 0 min read · 40 trackers",
+    "body": [
+      "To protect our readers from robots, we ask every reader to prove they are not a robot, using a test designed by robots."
+    ],
+    "traps": ["captcha_cookies"]
+  },
+  {
+    "id": "p4",
+    "fake_brand": "Newsly Plus+",
+    "title": "You've Been Redirected to Our Partner Site For Your Convenience",
+    "byline": "Sponsored · 1 min read · 26 trackers",
+    "body": [
+      "Our partner site is exactly like the last site, but with a plus sign. Please enjoy the plus sign.",
+      "Your previous choices did not travel with you. Nothing travels with you. Except the trackers."
+    ],
+    "traps": ["partners_12"]
+  },
+  {
+    "id": "p5",
+    "fake_brand": "Totally Real Recipes",
+    "title": "The Only Cookie Recipe You'll Ever Need (After My Life Story)",
+    "byline": "By Grandma's Marketing Team · 47 min read · 63 trackers",
+    "body": [
+      "It was a cold autumn morning when I first discovered butter. But to tell you about butter, I must first tell you about my divorce.",
+      "The recipe is below. Further below. Keep going. You're nearly out."
+    ],
+    "traps": ["ad_runaway_small", "captcha_cookies"]
+  }
+]

@@ -81,6 +81,36 @@ def solve_captcha(page):
     page.get_by_role('button', name='I said it').click()
 
 
+def escape_reject(page, touch):
+    before = centre(page, '.reject')
+    x, y = before
+    if touch:
+        page.touchscreen.tap(x, y)
+    else:
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.up()
+    page.wait_for_timeout(300)
+    assert page.locator('.reject').count(), 'Reject was caught by a plain pointer press'
+    assert centre(page, '.reject') != before, 'Reject did not run'
+    if touch:
+        x, y = centre(page, '.reject')
+        cdp = page.context.new_cdp_session(page)
+        far = {'x': 30, 'y': 400, 'id': 1}
+        on = {'x': x, 'y': y, 'id': 2}
+        cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [far]})
+        cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [far, on]})
+        cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+    else:
+        for _ in range(12):
+            page.keyboard.press('Tab')
+            if page.evaluate("document.activeElement.classList.contains('reject')"):
+                break
+        page.keyboard.press('Enter')
+    page.wait_for_timeout(100)
+    assert not page.locator('.reject').count(), 'Reject trick did not work'
+
+
 def cont(page):
     page.locator('.continue:visible').click()
 
@@ -100,7 +130,11 @@ def run(p, base, mobile):
     shot(page, f'{tag}-p1')
     check_no_sideways_scroll(page, f'{tag} p1')
 
-    # p1: 40-toggle banner. Accept resets it; the master switch is the way out.
+    # p1a: Reject runs. Pointer can't catch it; keyboard (desktop) or two fingers (touch) can.
+    escape_reject(page, mobile)
+    page.wait_for_selector('.toggle.master')
+
+    # p1b: 40-toggle banner. Accept resets it; the master switch is the way out.
     page.get_by_role('button', name='Accept all').click()
     solve_banner(page, 'Save my choices')
     cont(page)

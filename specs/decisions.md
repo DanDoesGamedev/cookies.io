@@ -14,3 +14,7 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-05 | Known gap: the runaway X ignores keyboard presses (toast joke instead). Breaks the "never block keyboard" rule for that trap only; fix in #9 | Otherwise Tab+Enter beats every popup | |
 | 2026-12-05 | `test/play.py` (Python Playwright) plays the full run on desktop and a 390x844 touch phone. Not in CI yet (CI only runs `npm test`) | Keeps the repo free of a Node toolchain for now | |
 | 2026-12-05 | Page 5 reuses the `captcha_cookies` row | MVP; a second captcha row is a data-only follow-up | |
+| 2026-12-05 | #3 Reject trap is a `banner` with trick `reject_runs`; "Reject" flees the pointer anywhere on screen and can't be cornered (teleports instead) | Issue: mouse can never catch it | |
+| 2026-12-05 | Reject tricks: desktop = Tab to it + Enter (hint "We respect keyboard users"); touch = hold one finger down, tap Reject with a second (hint "two-factor authentication (two fingers)"). Hint shown by `(pointer: coarse)` | Dan chose a touch-specific trick per trap; two fingers is easy on phones and visible in the copy | |
+| 2026-12-05 | Page touch-action is `none` while the Reject trap is up | Stops the two-finger trick from pinch-zooming | |
+| 2026-12-05 | Page 1 is now Reject, then the 40-toggle banner ("now confirm each partner") | Chains the two consent jokes; trap rows unchanged apart from copy | |

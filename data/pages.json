@@ -9,7 +9,10 @@
       "“Clause 48 says they own my thumbs,” he told reporters, before agreeing to a newsletter.",
       "Experts warn the habit could spread."
     ],
-    "traps": ["consent_40"]
+    "traps": [
+      "reject_runs",
+      "consent_40"
+    ]
   },
   {
     "id": "p2",
@@ -20,7 +23,9 @@
       "Researchers at an unnamed institute have confirmed that the modern website has fully evolved into a single popup with a paragraph behind it.",
       "“The paragraph is vestigial,” said one scientist. “Like an appendix, or a Reject button.”"
     ],
-    "traps": ["ad_runaway"]
+    "traps": [
+      "ad_runaway"
+    ]
   },
   {
     "id": "p3",
@@ -30,7 +35,9 @@
     "body": [
       "To protect our readers from robots, we ask every reader to prove they are not a robot, using a test designed by robots."
     ],
-    "traps": ["captcha_cookies"]
+    "traps": [
+      "captcha_cookies"
+    ]
   },
   {
     "id": "p4",
@@ -41,7 +48,9 @@
       "Our partner site is exactly like the last site, but with a plus sign. Please enjoy the plus sign.",
       "Your previous choices did not travel with you. Nothing travels with you. Except the trackers."
     ],
-    "traps": ["partners_12"]
+    "traps": [
+      "partners_12"
+    ]
   },
   {
     "id": "p5",
@@ -52,6 +61,9 @@
       "It was a cold autumn morning when I first discovered butter. But to tell you about butter, I must first tell you about my divorce.",
       "The recipe is below. Further below. Keep going. You're nearly out."
     ],
-    "traps": ["ad_runaway_small", "captcha_cookies"]
+    "traps": [
+      "ad_runaway_small",
+      "captcha_cookies"
+    ]
   }
 ]

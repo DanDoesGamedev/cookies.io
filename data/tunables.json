@@ -8,5 +8,6 @@
   "toggle_relapse_every": 5,
   "captcha_fail_ms": 700,
   "toast_ms": 2400,
-  "timer_tick_ms": 250
+  "timer_tick_ms": 250,
+  "two_finger_slack_px": 24
 }

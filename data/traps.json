@@ -1,11 +1,27 @@
 [
   {
+    "id": "reject_runs",
+    "type": "banner",
+    "trick": "reject_runs",
+    "copy": {
+      "title": "🍪 This site uses cookies",
+      "body": "We use cookies to improve your experience, and other people's experience of your experience.",
+      "small_print": "We respect keyboard users.",
+      "small_print_touch": "Rejecting requires two-factor authentication (two fingers).",
+      "accept": "Accept all",
+      "reject": "No thanks, I hate free cookies",
+      "reject_toast": "Whoa there. Rejecting is a big decision.",
+      "accept_toast": "Thank you! Your cookies will be baked shortly 🍪"
+    },
+    "params": {}
+  },
+  {
     "id": "consent_40",
     "type": "banner",
     "trick": "master_toggle",
     "copy": {
-      "title": "We value your privacy (a lot) (financially)",
-      "body": "We and our 40 trusted partners would like to store cookies on your device, in your device, and near your device.",
+      "title": "Rejected! Now confirm each partner",
+      "body": "Rejecting all is fine, but our 40 trusted partners would each like to hear it from you personally.",
       "small_print": "Scroll down for more choices. Please don't.",
       "accept": "Accept all",
       "save": "Save my choices",
@@ -13,7 +29,10 @@
       "accept_toast": "Wonderful! 40 cookies are on their way 🍪 Let's start again.",
       "relapse_toast": "{name} has a legitimate interest and switched itself back on."
     },
-    "params": { "toggles": 40, "list": "partners" }
+    "params": {
+      "toggles": 40,
+      "list": "partners"
+    }
   },
   {
     "id": "partners_12",
@@ -29,7 +48,10 @@
       "accept_toast": "Lovely. Now let's do it properly 🍪",
       "relapse_toast": "{name} missed you and came back."
     },
-    "params": { "toggles": 12, "list": "partners" }
+    "params": {
+      "toggles": 12,
+      "list": "partners"
+    }
   },
   {
     "id": "ad_runaway",
@@ -44,7 +66,10 @@
       "close_label": "Close",
       "keyboard_toast": "Nice try, keyboard wizard. This one only fears corners."
     },
-    "params": { "width": 420, "height": 340 }
+    "params": {
+      "width": 420,
+      "height": 340
+    }
   },
   {
     "id": "ad_runaway_small",
@@ -59,7 +84,10 @@
       "close_label": "Close",
       "keyboard_toast": "The keyboard won't save you here. Corners will."
     },
-    "params": { "width": 330, "height": 280 }
+    "params": {
+      "width": 330,
+      "height": 280
+    }
   },
   {
     "id": "captcha_cookies",
@@ -75,7 +103,20 @@
       "pass_toast": "Thank you, human. Your voice has been shared with 40 partners."
     },
     "params": {
-      "tiles": ["🍪", "🥠", "🧁", "🍩", "🍘", "🥐", "🍪", "🧇", "🍰", "🥨", "🍪", "🥯"],
+      "tiles": [
+        "🍪",
+        "🥠",
+        "🧁",
+        "🍩",
+        "🍘",
+        "🥐",
+        "🍪",
+        "🧇",
+        "🍰",
+        "🥨",
+        "🍪",
+        "🥯"
+      ],
       "prompts": [
         "Select all squares with cookies",
         "Select all squares with a cookie. A fortune cookie is not a cookie.",

@@ -26,6 +26,7 @@ function banner(root, trap, ctx) {
 
   const accept = h('button', { class: 'btn btn-primary', text: c.accept });
   const save = c.save ? h('button', { class: 'btn btn-quiet', text: c.save, disabled: true }) : null;
+  const reject = c.reject ? h('button', { class: 'btn btn-quiet reject', text: c.reject }) : null;
 
   const el = h('div', { class: 'trap banner', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': id },
     h('h2', { id, text: c.title }),
@@ -34,7 +35,7 @@ function banner(root, trap, ctx) {
     toggles.length > 0 && h('div', { class: 'toggles' },
       toggles.map(t => t.row),
       h('label', { class: 'toggle master' }, h('span', { text: c.master }), master)),
-    h('div', { class: 'row' }, accept, save),
+    h('div', { class: 'row' }, accept, save, reject),
   );
   root.append(el);
 
@@ -73,7 +74,7 @@ function banner(root, trap, ctx) {
   });
   save?.addEventListener('click', () => { if (allOff()) ctx.done(); });
 
-  if (trap.trick === 'reject_runs') cleanups.push(rejectRuns(el, c, ctx));
+  if (trap.trick === 'reject_runs') cleanups.push(rejectRuns(reject, c, ctx));
 
   return () => { cleanups.forEach(f => f()); el.remove(); };
 }
@@ -172,7 +173,51 @@ function captcha(root, trap, ctx) {
   return () => el.remove();
 }
 
-function rejectRuns() { return () => {}; }
+// 'Reject' runs from the pointer and can't be cornered.
+// Desktop trick: Tab to it and press Enter. Touch trick: hold one finger down, tap it with a second.
+function rejectRuns(btn, c, ctx) {
+  const touches = new Map();
+  const track = e => { if (e.pointerType === 'touch') touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); };
+  const untrack = e => touches.delete(e.pointerId);
+  document.addEventListener('pointerdown', track, true);
+  document.addEventListener('pointerup', untrack, true);
+  document.addEventListener('pointercancel', untrack, true);
+  document.body.classList.add('no-touch-gestures'); // stop two fingers from pinch-zooming
+
+  const slack = ctx.tunables.two_finger_slack_px;
+  const onTouchDown = () => {
+    if (touches.size < 2) return false;
+    const r = btn.getBoundingClientRect();
+    const hit = [...touches.values()].some(t => t.x > r.left - slack && t.x < r.right + slack && t.y > r.top - slack && t.y < r.bottom + slack);
+    if (hit) ctx.done();
+    return hit;
+  };
+
+  const fleer = makeFleer(btn, {
+    getBounds: () => ({ left: 0, top: 0, right: innerWidth, bottom: innerHeight }),
+    tunables: ctx.tunables,
+    cornerable: false,
+    fixed: true,
+    touchDelayMs: ctx.tunables.touch_flee_delay_ms,
+    onTouchDown,
+  });
+
+  btn.addEventListener('click', e => {
+    if (isKeyboardClick(e)) { ctx.done(); return; }
+    ctx.toast(c.reject_toast);
+    const r = btn.getBoundingClientRect();
+    fleer.jump(r.left, r.top);
+  });
+
+  return () => {
+    fleer.destroy();
+    document.removeEventListener('pointerdown', track, true);
+    document.removeEventListener('pointerup', untrack, true);
+    document.removeEventListener('pointercancel', untrack, true);
+    document.body.classList.remove('no-touch-gestures');
+    btn.remove();
+  };
+}
 
 export const TRAP_TYPES = { banner, popup, captcha };
-export const TRICKS = { banner: ['master_toggle'], popup: ['corner_the_x'], captcha: ['audio_link'] };
+export const TRICKS = { banner: ['master_toggle', 'reject_runs'], popup: ['corner_the_x'], captcha: ['audio_link'] };

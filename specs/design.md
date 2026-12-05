@@ -87,7 +87,7 @@ Fake brands must be **invented**. No real companies.
 | Issue | Status |
 |---|---|
 | MVP | Done |
-| Trap: 'Reject' moves | Active |
+| Trap: 'Reject' moves | Done |
 | Trap: newsletter popup that multiplies | Pending |
 | Trap: unsubscribe maze | Pending |
 | Fake chatbot level | Pending |

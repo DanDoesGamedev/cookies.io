@@ -35,6 +35,8 @@ body.no-touch-gestures { touch-action: none; }
 .btn { font: inherit; font-size: 15px; padding: 11px 18px; min-height: 44px; border-radius: 4px; cursor: pointer; border: 1px solid #1f6f3a; }
 .btn-primary { background: #1f8a46; color: #fff; font-weight: 700; }
 .btn-quiet { background: #fff; color: #555; border-color: #bbb; }
+.btn:focus-visible { outline: 3px solid #1b1b1b; outline-offset: 2px; }
+.reject { font-size: 13px; padding: 8px 12px; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .shake { animation: shake 0.35s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }

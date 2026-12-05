@@ -2,6 +2,38 @@
   "title": "Cookies",
   "tag": "UI puzzle · browser",
   "detail": "A fake website that won't let you leave. Cookie banners and popups are the puzzles.",
-  "status": "wip",
-  "order": 100
+  "status": "live",
+  "order": 100,
+  "shots": {
+    "steps": [
+      {
+        "wait": 600
+      },
+      {
+        "mouse": [
+          1157,
+          675
+        ]
+      },
+      {
+        "wait": 600
+      }
+    ],
+    "count": 2,
+    "every": 1500,
+    "between": [
+      {
+        "press": "Tab"
+      },
+      {
+        "press": "Tab"
+      },
+      {
+        "press": "Tab"
+      },
+      {
+        "press": "Enter"
+      }
+    ]
+  }
 }

@@ -19,3 +19,4 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-05 | Page touch-action is `none` while the Reject trap is up | Stops the two-finger trick from pinch-zooming | |
 | 2026-12-05 | Page 1 is now Reject, then the 40-toggle banner ("now confirm each partner") | Chains the two consent jokes; trap rows unchanged apart from copy | |
 | 2026-12-05 | Status set to `live`, with a `shots` block: frame 1 = Reject banner with the button mid-escape (mouse over it), frame 2 = Tab×3 + Enter into the 40-toggle banner. Only 2 frames | `between` repeats the same steps every frame; a third Tab run could land on Quit and leave the game | |
+| 2026-12-05 | `version: "1.0"` in `ddgd.json`; hub `/ddgd-version.js` shows tiny "Title v1.0" bottom-right while playing. Checked at 1440×900 and 390×844 touch: no sideways scroll, no overlap | Dan: version every game. Rule: live 1.0, wip/with repo 0.2, other 0.1 | |

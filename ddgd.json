@@ -3,6 +3,7 @@
   "tag": "UI puzzle · browser",
   "detail": "A fake website that won't let you leave. Cookie banners and popups are the puzzles.",
   "status": "live",
+  "version": "1.0",
   "order": 100,
   "shots": {
     "steps": [

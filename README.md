@@ -1,48 +1,38 @@
-# DDGD.io template
+# Cookies
 
-Template for browser games on [dandoesgamedev.github.io](https://dandoesgamedev.github.io/).
-Each game gets its own repo, its own page at `https://dandoesgamedev.github.io/<repo>/`, and a card on the hub automatically.
+> A fake website that won't let you leave. Cookie banners and popups are the puzzles.
 
-## New game checklist
+**[▶ Play in your browser](https://dandoesgamedev.github.io/cookies.io/)** · [Hub](https://dandoesgamedev.github.io/) · [Roadmap & issues](https://github.com/DanDoesGamedev/cookies.io/issues)
 
-1. **Use this template** → owner **DanDoesGamedev**, name e.g. `giant-lob.io`, **Public**.
-2. **Settings → Pages → Source: GitHub Actions** (one-time; the workflow can't switch this on itself).
-3. Edit `ddgd.json` (title, tag, detail). Set `"status": "live"` when it's ready to show.
-4. Replace `REPO` in `index.html`'s Open Graph tags; add a 1200×630 `og.jpg`.
-5. Fill in `specs/design.md` (copy of the design template) and open issues from the **Epic** and **Feature** templates.
-6. Push to `main`. The **Check and deploy** workflow publishes the page.
-7. The hub lists the game on its next hourly **Sync games** run (or run it by hand in the hub repo's Actions tab).
+![Cookies gameplay](docs/screenshot.jpg)
 
-## How the hub finds games
+## How it works
 
-The hub scans every **public, non-archived, non-template** DanDoesGamedev repo for a `ddgd.json` at the root.
+- The game *is* a website, so the UI is the level.
+- Five fake pages, each with a trap to read, poke and escape.
+- No fail state: the timer is your score.
 
-| `status` | On the hub |
+Dark-pattern parody in the vein of *The Password Game* and *User Inyerface*.
+
+## At a glance
+
+| | |
 |---|---|
-| `live` | Card shown |
-| `wip` | Card shown, tagged *in development* |
-| `hidden` | Not shown |
+| **Status** | Live |
+| **Players** | Solo |
+| **Stack** | Vanilla HTML/CSS/JS, no canvas |
 
-## `ddgd.json`
+## Development
 
-| Field | Required | Meaning |
-|---|---|---|
-| `title` | yes | Card title |
-| `tag` | yes | Short line under the card, e.g. `Walker puzzle · browser` |
-| `detail` | yes | One sentence, max 140 characters |
-| `status` | yes | `live`, `wip` or `hidden` |
-| `order` | no | Lower numbers come first (default 100) |
-| `url` | no | Play link if not this repo's Pages URL (e.g. itch.io) |
-
-## Layout
-
-| Path | What |
+| Need | Where |
 |---|---|
-| `index.html` | Page shell with the **Quit** button back to the hub |
-| `game.js` | Entry point |
-| `specs/design.md` | Design plan: loop, rules, data schemas, MVP, roadmap (template to fill in) |
-| `specs/decisions.md` | Append-only decisions log |
-| `.github/ISSUE_TEMPLATE/` | **Epic** (one per game) and **Feature** (one thing per issue) |
-| `data/` | Content as JSON (cards, units, levels) and `tunables.json` for feel constants |
-| `scripts/validate-manifest.mjs` | Manifest check, run in CI |
-| `.github/workflows/deploy.yml` | Check on PRs; check and deploy on `main` |
+| Design | `specs/design.md` |
+| Decisions (append-only) | `specs/decisions.md` |
+| Project rules for agents | `CLAUDE.md` |
+| Run tests | `npm test` |
+| Hub card | `ddgd.json` (synced hourly by the hub) |
+
+Static site with no build step, deployed to GitHub Pages on push to `main`.
+
+---
+Part of [DanDoesGamedev](https://dandoesgamedev.github.io/) · Built from the [DDGD.io template](https://github.com/DanDoesGamedev/DDGD.io).

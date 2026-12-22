@@ -10,7 +10,15 @@ export function h(tag, attrs = {}, ...children) {
     else if (k === 'style') for (const [sk, sv] of Object.entries(v)) el.style.setProperty(sk.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`), sv);
     else el.setAttribute(k, v === true ? '' : v);
   }
-  for (const c of children.flat(Infinity)) if (c != null && c !== false) el.append(c);
+  el.append(...kids(children));
+  return el;
+}
+
+const kids = list => list.flat(Infinity).filter(c => c != null && c !== false);
+
+// Replaces an element's children. Nested arrays are fine; null, undefined and false are skipped.
+export function fill(el, ...children) {
+  el.replaceChildren(...kids(children));
   return el;
 }
 

@@ -102,5 +102,42 @@
     "traps": [
       "newsletter_flash"
     ]
+  },
+  {
+    "id": "b1",
+    "title": "Are You Still Watching? You Haven't Started",
+    "byline": "Binge+ Original · 9 seasons · Cancelled after the trailer",
+    "body": [
+      "In a world where every show has a trailer that begins “in a world”, one trailer dares to begin twice.",
+      "Skip intro. Skip recap. Skip episode. Thank you for watching."
+    ],
+    "traps": [
+      "profiles_24"
+    ]
+  },
+  {
+    "id": "b2",
+    "title": "Your Account: Everything Is Fine Here",
+    "byline": "Plan: Premium Ultra Basic · With ads, about ads",
+    "body": [
+      "You are paying for 4 screens, 6 profiles and one person who no longer speaks to you.",
+      "To cancel, simply press Cancel. Cancel is a show. It has 11 seasons."
+    ],
+    "traps": [
+      "unsub_maze"
+    ]
+  },
+  {
+    "id": "b3",
+    "title": "We've Cancelled Your Cancellation",
+    "byline": "You're welcome · Billing resumes in the past",
+    "body": [
+      "Good news! Your request to leave was so moving that we've commissioned it as a limited series.",
+      "Filming begins in your living room on Thursday."
+    ],
+    "traps": [
+      "newsletter_binge",
+      "unsub_maze_double"
+    ]
   }
 ]

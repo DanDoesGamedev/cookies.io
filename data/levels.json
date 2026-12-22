@@ -66,5 +66,38 @@
       "s2",
       "s3"
     ]
+  },
+  {
+    "id": "stream",
+    "name": "Binge+",
+    "icon": "📺",
+    "blurb": "Cancel anytime. Not this time.",
+    "nav": [
+      "Home",
+      "My list",
+      "Their list",
+      "Cancel (new season)"
+    ],
+    "theme": {
+      "paper": "#17201c",
+      "ink": "#edf2ee",
+      "muted": "#a3b3aa",
+      "head": "#0c1310",
+      "head_ink": "#b9c7bf",
+      "accent": "#ff8552",
+      "cta": "#b83a10",
+      "cta_ink": "#ffffff",
+      "brand_font": "800 25px/1 'Trebuchet MS', 'Gill Sans', Verdana, sans-serif",
+      "title_font": "800 clamp(27px, 6.5vw, 40px)/1.12 'Trebuchet MS', 'Gill Sans', Verdana, sans-serif"
+    },
+    "exit": {
+      "title": "Your subscription has been cancelled*",
+      "body": "*Paused. *Shared with a friend. *Renewed."
+    },
+    "pages": [
+      "b1",
+      "b2",
+      "b3"
+    ]
   }
 ]

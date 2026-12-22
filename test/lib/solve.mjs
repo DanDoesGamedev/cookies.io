@@ -85,5 +85,19 @@ async function realUnsubscribe(page) {
   await link.click();
 }
 
+// Follow the loud button once to prove it loops, then take the honest route to the grey link.
+async function greyLink(page) {
+  const start = await page.locator('.form h2').innerText();
+  await page.locator('.form .btn-primary').click();
+  assert.equal(await page.locator('.form h2').innerText(), start, 'the loud button should lead back to step 1');
+  for (let i = 0; i < 5; i++) {
+    const exit = page.locator('.form [data-go="exit"]');
+    if (await exit.count()) { await page.midTrap?.('exit'); await exit.click(); return; }
+    if (await page.locator('.form input[type=radio]').count()) await page.locator('.form input[type=radio]').first().click();
+    await page.locator('.form .btn-quiet').click();
+  }
+  assert.fail('maze not escaped in 5 steps');
+}
+
 export const solvers = { master_toggle: masterToggle, reject_runs: rejectRuns, corner_the_x: cornerTheX, audio_link: audioLink,
-  real_unsubscribe: realUnsubscribe };
+  real_unsubscribe: realUnsubscribe, grey_link: greyLink };

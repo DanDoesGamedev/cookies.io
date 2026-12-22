@@ -270,5 +270,251 @@
       "width": 380,
       "height": 300
     }
+  },
+  {
+    "id": "profiles_24",
+    "type": "banner",
+    "trick": "master_toggle",
+    "copy": {
+      "title": "Who's watching you?",
+      "body": "24 partners have set up their own profile on your account. Turn off the ones you don't recognise.",
+      "small_print": "Kids profile cannot be disabled, it is watching you.",
+      "accept": "Let them watch",
+      "save": "Save profiles",
+      "master": "Log everyone out, including the cat",
+      "accept_toast": "They say thank you. All 24 of them. In unison.",
+      "relapse_toast": "{name} just wanted to finish the episode."
+    },
+    "params": {
+      "toggles": 24,
+      "list": "viewers"
+    }
+  },
+  {
+    "id": "unsub_maze",
+    "type": "form",
+    "trick": "grey_link",
+    "copy": {
+      "progress": "Step {n} of 3",
+      "reason_legend": "Why are you doing this to us?",
+      "reason_error": "Please pick a reason. We need something to frame.",
+      "pass_toast": "You're out. We'll keep your seat warm. And your card."
+    },
+    "params": {
+      "steps": [
+        {
+          "id": "sure",
+          "title": "Are you sure you want to cancel?",
+          "body": "You'll lose access to 40,000 titles you've scrolled past.",
+          "body_again": "You're back! We knew you'd come round. Shall we try that again?",
+          "buttons": [
+            {
+              "label": "Yes, keep me subscribed",
+              "style": "primary",
+              "go": "restart",
+              "toast": "Great news: nothing has changed!"
+            },
+            {
+              "label": "No, don't not cancel",
+              "style": "quiet",
+              "go": "next"
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "title": "Tell us why",
+          "body": "Your feedback goes straight to a person called Feedback.",
+          "reasons": [
+            "It's not me, it's your price",
+            "I have run out of things to scroll past",
+            "My cat finished everything",
+            "I only came for the free trial, in 2017"
+          ],
+          "buttons": [
+            {
+              "label": "I've changed my mind",
+              "style": "primary",
+              "go": "restart",
+              "toast": "We've changed your mind back for you."
+            },
+            {
+              "label": "Send and carry on leaving",
+              "style": "quiet",
+              "go": "next",
+              "needs_reason": true
+            }
+          ]
+        },
+        {
+          "id": "offer",
+          "title": "Wait! Here's 50% off!",
+          "body": "Half price for one month. Then double, to catch up.",
+          "buttons": [
+            {
+              "label": "Claim my 50% off",
+              "style": "primary",
+              "go": "restart",
+              "toast": "Claimed! You are now subscribed 50% more."
+            },
+            {
+              "label": "Continue to cancellation",
+              "style": "quiet",
+              "go": "restart",
+              "toast": "Cancellation starts with step 1."
+            },
+            {
+              "label": "no thanks, just let me go",
+              "style": "link",
+              "go": "exit"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "unsub_maze_double",
+    "type": "form",
+    "trick": "grey_link",
+    "copy": {
+      "progress": "Step {n} of some",
+      "reason_legend": "How sad should we be?",
+      "reason_error": "Please choose a level of sadness.",
+      "pass_toast": "Fine. Go. See if we stream. (We will.)"
+    },
+    "params": {
+      "steps": [
+        {
+          "id": "undo",
+          "title": "Undo your cancellation?",
+          "body": "Press the button that isn't the one you don't want.",
+          "body_again": "This page looks familiar because it is.",
+          "buttons": [
+            {
+              "label": "Don't stop the undo",
+              "style": "primary",
+              "go": "restart",
+              "toast": "Undo undone. Undoing that now."
+            },
+            {
+              "label": "Stop the undo",
+              "style": "quiet",
+              "go": "next"
+            },
+            {
+              "label": "terms, conditions, moods",
+              "style": "link",
+              "go": "restart",
+              "toast": "The terms have agreed to you."
+            }
+          ]
+        },
+        {
+          "id": "sad",
+          "title": "We are sad. How sad?",
+          "body": "Your answer sets the volume of the violin.",
+          "reasons": [
+            "One violin",
+            "Several violins",
+            "Tuba"
+          ],
+          "buttons": [
+            {
+              "label": "Cheer us up by staying",
+              "style": "primary",
+              "go": "restart",
+              "toast": "🎻 The violins are delighted."
+            },
+            {
+              "label": "Submit sadness",
+              "style": "quiet",
+              "go": "next",
+              "needs_reason": true
+            },
+            {
+              "label": "skip this and start over",
+              "style": "link",
+              "go": "restart",
+              "toast": "It did say start over."
+            }
+          ]
+        },
+        {
+          "id": "pause",
+          "title": "How about a break instead?",
+          "body": "Pause for 1 month. We'll bill you, but quietly.",
+          "buttons": [
+            {
+              "label": "Pause my cancellation",
+              "style": "primary",
+              "go": "restart",
+              "toast": "Your cancellation is now resting."
+            },
+            {
+              "label": "Cancel my pause",
+              "style": "quiet",
+              "go": "undo",
+              "toast": "Pause cancelled. So was the cancelling."
+            },
+            {
+              "label": "none of these, actually leave",
+              "style": "link",
+              "go": "exit"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "newsletter_binge",
+    "type": "newsletter",
+    "trick": "real_unsubscribe",
+    "copy": {
+      "variants": [
+        {
+          "title": "Next popup in 5... 4...",
+          "body": "Press nothing to continue. Press anything to continue faster.",
+          "cta": "Next popup"
+        },
+        {
+          "title": "Because you closed a popup",
+          "body": "You might also enjoy: this popup.",
+          "cta": "Add to my list"
+        },
+        {
+          "title": "Popup: The Sequel",
+          "body": "It's darker. The critics hated it. We renewed it.",
+          "cta": "Watch the prequel"
+        },
+        {
+          "title": "98% match",
+          "body": "We think you'll love this popup. It loves you.",
+          "cta": "It's mutual"
+        },
+        {
+          "title": "Previously, on popups",
+          "body": "You closed one. Two appeared. You learned nothing.",
+          "cta": "Skip recap"
+        }
+      ],
+      "small_print": "Contains one honest link.",
+      "real_link": "Unsubscribe",
+      "decoys": [
+        "Skip unsubscribe",
+        "Unsubscribe (dubbed)",
+        "Subscribe to subtitles",
+        "Unsubscribe: season 2",
+        "Still subscribing?"
+      ],
+      "cta_toast": "Added to a list. Not your list.",
+      "decoy_toast": "That's a spin-off, not the real thing.",
+      "pass_toast": "Series cancelled. Fans are furious."
+    },
+    "params": {
+      "width": 340,
+      "link_after": 2
+    }
   }
 ]

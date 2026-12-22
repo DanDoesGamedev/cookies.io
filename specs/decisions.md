@@ -40,3 +40,7 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-22 | #8 Daily is its own button on the level select (so it needs level 1 beaten first). It plays one page from each level, in level order, seeded by the UTC date; the date also changes the details inside each trap | Dan chose a separate Daily button. One page per level keeps the difficulty curve the same every day | design.md open question on daily seeds |
 | 2026-12-22 | The daily can show traps from levels you haven't unlocked | Everyone has to get the same run | |
 | 2026-12-22 | Best times: one per level, one for today's daily. Share line: `Cookies <date or level> · m:ss · 🍪 per page · link` | #8 format | |
+| 2026-12-22 | #9 Keyboard players herd the runaway X with the arrow keys; Enter closes it once it's cornered. Enter on its own still doesn't work | Dan's call: same puzzle as the mouse version | Known gap in the 2026-12-05 "runaway X ignores keyboard" entry |
+| 2026-12-22 | While a trap is up the page behind is `inert` (not for docked traps), and focus moves into the trap | Tab and screen readers get the same view as everyone else | |
+| 2026-12-22 | "Small print" is grey but passes contrast (4.5:1) and is 12px. `AXE=<axe.min.js> npm run play` checks every screen against WCAG A/AA | Disguised by size and wording, never by being unreadable | |
+| 2026-12-22 | With `prefers-reduced-motion`, runaway buttons teleport instead of sliding | #9 | |

@@ -132,7 +132,9 @@ function renderPage(i) {
       next),
   );
 
+  const article = app.querySelector('.article');
   const reveal = () => {
+    article.inert = false;
     document.body.classList.remove('blocked', 'docked');
     next.hidden = false;
     next.focus();
@@ -163,6 +165,11 @@ function renderPage(i) {
     unmount = mine;
     layer.dataset.trap = trap.id;
     layer.dataset.trick = trap.trick;
+    // Behind a blur the page is out of reach for everyone, so Tab and screen readers skip it too.
+    article.inert = !TRAP_TYPES[trap.type].docked;
+    // Move focus into the trap so its title is read out and Tab starts there.
+    const box = layer.querySelector('.trap');
+    if (!box.contains(document.activeElement)) { box.tabIndex = -1; box.focus({ preventScroll: true }); }
   };
   mountNext();
   cleanup = () => { unmount?.(); unmount = null; document.body.classList.remove('blocked', 'docked'); };
@@ -200,7 +207,7 @@ function renderExit() {
   });
   const nextLevel = run.date ? null : levels[levels.indexOf(level) + 1];
   app.replaceChildren(h('main', { class: 'exit' },
-    h('h1', { class: 'big', text: level.exit.title }),
+    h('h1', { class: 'big', tabindex: '-1', text: level.exit.title }),
     h('p', { text: level.exit.body }),
     h('div', { class: 'time', text: time }),
     h('p', { class: 'byline', text: isBest ? (old ? `New best! It was ${fmt(old)}.` : 'Your first time. It can only get better.') : `Your best is ${fmt(old)}.` }),
@@ -211,6 +218,7 @@ function renderExit() {
       nextLevel && h('button', { class: 'btn btn-quiet next-level', text: `Visit ${nextLevel.name}`, onclick: () => startLevel(nextLevel) }),
       copy,
       h('button', { class: 'btn btn-quiet again', text: 'Play again', onclick: replay }))));
+  app.querySelector('h1').focus({ preventScroll: true });
 }
 
 route();

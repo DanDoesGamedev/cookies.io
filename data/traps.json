@@ -64,7 +64,7 @@
       "cta_toast": "Jar claimed! It will arrive in 6–8 business decades.",
       "small_print": "Our close button is shy. It's never been good at corners.",
       "close_label": "Close",
-      "keyboard_toast": "Nice try, keyboard wizard. This one only fears corners."
+      "keyboard_toast": "Nice try, keyboard wizard. Shove it into a corner with the arrow keys first."
     },
     "params": {
       "width": 420,
@@ -82,7 +82,7 @@
       "cta_toast": "Chapter 1: It was a cold autumn morning in the oven...",
       "small_print": "Psst: the X still hates corners. Smaller box, though.",
       "close_label": "Close",
-      "keyboard_toast": "The keyboard won't save you here. Corners will."
+      "keyboard_toast": "The keyboard won't save you here. Corners will. (Arrow keys.)"
     },
     "params": {
       "width": 330,
@@ -264,7 +264,7 @@
       "cta_toast": "You are now 4% Hull.",
       "small_print": "Close button on the run. Last seen avoiding corners.",
       "close_label": "Close",
-      "keyboard_toast": "The keyboard aisle is closed. Try corners."
+      "keyboard_toast": "Close buttons are in the corner aisle. Arrow keys will get you there."
     },
     "params": {
       "width": 380,
@@ -565,7 +565,7 @@
       "cta_toast": "Thank you for your 11.",
       "small_print": "The X is on a break. It takes its breaks in corners.",
       "close_label": "Close",
-      "keyboard_toast": "Your keypress is important to us. Please hold, or try a corner."
+      "keyboard_toast": "Your keypress is important to us. Please use the arrow keys to queue it in a corner."
     },
     "params": {
       "width": 360,
@@ -952,7 +952,7 @@
       "cta_toast": "Computer removed. Please close your computer.",
       "small_print": "X.exe is not responding, except in corners.",
       "close_label": "Close",
-      "keyboard_toast": "Keyboard not found. Press any corner to continue."
+      "keyboard_toast": "Keyboard found! Arrow keys move the X. Corners stop it."
     },
     "params": {
       "width": 350,

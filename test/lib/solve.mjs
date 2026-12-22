@@ -150,3 +150,58 @@ async function lookAway(page) {
 export const solvers = { master_toggle: masterToggle, reject_runs: rejectRuns, corner_the_x: cornerTheX, audio_link: audioLink,
   real_unsubscribe: realUnsubscribe, grey_link: greyLink, magic_phrase: magicPhrase,
   do_opposite: doOpposite, wiggle, look_away: lookAway };
+
+// The same tricks with no pointer at all: Tab, Enter, Space, arrows and typing.
+const enter = async (page, sel) => { await tabTo(page, sel); await page.keyboard.press('Enter'); };
+
+export const keyboardSolvers = {
+  async master_toggle(page) {
+    await tabTo(page, '.toggle.master input');
+    await page.keyboard.press('Space');
+    await enter(page, '.row .save');
+  },
+  reject_runs: page => enter(page, '.reject'),
+  async corner_the_x(page) {
+    await enter(page, '.x');
+    assert.ok(await page.locator('.popup').count(), 'Enter alone must not close it');
+    for (const key of ['ArrowLeft', 'ArrowUp']) for (let i = 0; i < 9; i++) await page.keyboard.press(key);
+    assert.ok(await page.locator('.x.cornered').count(), 'arrow keys never cornered it');
+    await page.keyboard.press('Enter');
+  },
+  async audio_link(page) { await enter(page, '.audio-link'); await page.keyboard.press('Enter'); },
+  async real_unsubscribe(page) {
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      const on = await page.evaluate(() => ({ text: document.activeElement.textContent, x: document.activeElement.matches('.newsletter .x') }));
+      const honest = await page.locator('.newsletter .text-link', { hasText: /^Unsubscribe$/ }).count();
+      if (on.text === 'Unsubscribe' || (!honest && on.x)) await page.keyboard.press('Enter');
+      if (on.text === 'Unsubscribe') return;
+    }
+    assert.fail('never reached the honest link');
+  },
+  async grey_link(page) {
+    for (let i = 0; i < 5; i++) {
+      if (await page.locator('.form [data-go="exit"]').count()) return enter(page, '.form [data-go="exit"]');
+      if (await page.locator('.form input').count()) { await tabTo(page, '.form input'); await page.keyboard.press('Space'); }
+      await enter(page, '.form .btn-quiet');
+    }
+  },
+  async magic_phrase(page) {
+    let phrase = null;
+    for (let i = 0; i < 40 && !phrase; i++) {
+      await page.keyboard.press('Tab');
+      if (!await page.evaluate(() => document.activeElement.matches('summary'))) continue;
+      await page.keyboard.press('Enter');
+      phrase = (await page.evaluate(() => document.activeElement.parentElement.querySelector('p').innerText)).match(/typ\w* “(.+?)”/)?.[1];
+    }
+    await tabTo(page, '.chat-box input');
+    await page.keyboard.type(phrase);
+    await page.keyboard.press('Enter');
+  },
+  async do_opposite(page) {
+    await tabTo(page, '[data-does="stop"]');
+    for (let i = 0; i < 12 && await page.locator('.loader').count(); i++) await page.keyboard.press('Enter');
+  },
+  async wiggle(page) { for (let i = 0; i < 80 && await page.locator('.loader').count(); i++) await page.keyboard.press(i % 2 ? 'ArrowLeft' : 'ArrowRight'); },
+  look_away: () => {},
+};

@@ -1,0 +1,10 @@
+{
+  "id": "daily",
+  "name": "Today's Cookie",
+  "icon": "🍪",
+  "blurb": "One page from every site. Same run for everyone, new one at midnight UTC.",
+  "exit": {
+    "title": "That's today's cookie finished!",
+    "body": "It expires at midnight. So do we."
+  }
+}

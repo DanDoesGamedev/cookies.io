@@ -35,6 +35,10 @@ flowchart LR
 - **Beating level 1** unlocks the level select (a fake new-tab page). It is the title screen on every load after that.
 - Levels unlock **in order**: beat one to open the next. Replays are always the same run (seeded by level id).
 
+### Daily run
+- **Today's Cookie** (on the level select): one page from each level, seeded by the UTC date. Same run for everyone.
+- Best time is kept for today only.
+
 ### Pages and traps
 - A level is a run of **pages**. Each page has **1–2 traps** standing between you and the "Continue" link.
 - A trap is a component with a **trick**: one thing that disables it (a hidden toggle, waiting, reading the small print, keyboard instead of mouse...).
@@ -54,6 +58,7 @@ flowchart LR
 |---|---|---|
 | `data/traps.json` | a trap | `id`, `type`, `copy`, `trick`, `params` |
 | `data/pages.json` | a page | `id`, `title`, `byline`, `body[]`, `traps[]`, `fake_brand` (optional) |
+| `data/daily.json` | (one object) | Copy for the daily run |
 | `data/levels.json` | a level | `id`, `name`, `icon`, `blurb`, `theme`, `nav[]`, `exit`, `pages[]` |
 
 `type` names a small JS component (banner, popup, form, loader, chat). New traps of an existing type are **data only**.
@@ -116,8 +121,6 @@ Fake brands must be **invented**. No real companies.
 ## 8. Open questions
 
 - [ ] Is there a story (escaping "the algorithm"?) or are the jokes enough? → first playtest
-- [ ] Daily seed: do traps shuffle per day, or only their parameters? → after MVP
-- [ ] Mobile: touch breaks hover-based traps. Support it or show "desktop only"? → Dan
 
 ---
 

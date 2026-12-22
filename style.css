@@ -134,6 +134,7 @@ body.no-touch-gestures { touch-action: none; }
 /* exit */
 .exit { max-width: 560px; margin: 0 auto; padding: 70px 20px; text-align: center; }
 .exit .big { font: var(--title-font); font-size: clamp(30px, 8vw, 46px); margin: 0 0 14px; }
+.exit .share-line { font-size: 13px; overflow-wrap: anywhere; border: 1px dashed var(--muted); padding: 8px 10px; user-select: all; }
 .exit .unlocked { font-weight: 700; margin-top: 18px; }
 .exit .time { font-size: 56px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 18px 0 4px; }
 .exit .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
@@ -148,6 +149,12 @@ body.no-touch-gestures { touch-action: none; }
 .newtab h1 { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.8px; margin: 0; }
 .newtab .lede { font-size: 17px; margin: 4px 0 26px; }
 .newtab h2 { font-size: 15px; margin: 0 0 10px; }
+.daily { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 640px; margin: 0 0 28px; padding: 14px 16px; font: inherit; text-align: left; color: inherit; background: #f3e3c3; border: 2px solid #1f2426; cursor: pointer; }
+.daily:hover { background: #ecd6a8; }
+.daily:focus-visible { outline: 3px solid #1f2426; outline-offset: 4px; }
+.daily-icon { font-size: 40px; line-height: 1; }
+.daily-text { display: grid; gap: 2px; }
+.daily .tile-name { margin: 0; }
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
 .tile-site { display: grid; gap: 3px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .tile-site:hover .thumb { outline: 3px solid #1f2426; }

@@ -4,9 +4,10 @@ import { TRAP_TYPES, TRICKS } from './traps.js';
 import { makeRng } from './rng.js';
 import { load, save } from './store.js';
 import { renderHome } from './home.js';
+import { dailyPages, dailySeed, utcDate } from './core/daily.js';
 
 const fetchData = f => fetch(`data/${f}.json`).then(r => r.json());
-const [tunables, levels, pageRows, trapRows, lists] = await Promise.all(['tunables', 'levels', 'pages', 'traps', 'lists'].map(fetchData));
+const [tunables, levels, daily, pageRows, trapRows, lists] = await Promise.all(['tunables', 'levels', 'daily', 'pages', 'traps', 'lists'].map(fetchData));
 const traps = Object.fromEntries(trapRows.map(t => [t.id, t]));
 const pages = Object.fromEntries(pageRows.map(p => [p.id, p]));
 
@@ -22,12 +23,12 @@ const app = document.getElementById('app');
 const toastEl = document.getElementById('toast');
 const touch = matchMedia('(pointer: coarse)').matches;
 
-const progress = load('progress', { beaten: {} });
+const progress = load('progress', { beaten: {}, best: {}, daily: {} });
 // The level select only exists once level 1 is beaten. Until then the site opens straight into level 1.
 const homeUnlocked = () => !!progress.beaten[levels[0].id];
 const isOpen = i => i === 0 || !!progress.beaten[levels[i - 1].id];
 
-let run = null;      // { level, pages, seed, reached, cleared, start, end }; null on the level select
+let run = null;      // { level, pages: [{ level, page }], seed, date (daily only), reached, cleared, start, end }; null on the level select
 let cleanup = null;  // tears down whatever trap is on screen
 
 // ---------- toast ----------
@@ -58,9 +59,9 @@ setInterval(() => {
 // ---------- routing ----------
 const indexOf = hash => {
   if (hash === '#exit') return run.pages.length;
-  return Math.max(0, run.pages.findIndex(p => `#${p.id}` === hash));
+  return Math.max(0, run.pages.findIndex(p => `#${p.page.id}` === hash));
 };
-const hashOf = i => (i >= run.pages.length ? '#exit' : `#${run.pages[i].id}`);
+const hashOf = i => (i >= run.pages.length ? '#exit' : `#${run.pages[i].page.id}`);
 
 function teardown() {
   cleanup?.();
@@ -72,12 +73,17 @@ function applyTheme(theme) {
   for (const [k, v] of Object.entries(theme)) document.body.style.setProperty(`--${k.replace(/_/g, '-')}`, v);
 }
 
-function startLevel(level) {
-  run = { level, pages: level.pages.map(id => pages[id]), seed: level.id, reached: 0, cleared: new Set(), start: 0, end: 0 };
-  applyTheme(level.theme);
+function start(fields) {
+  run = { reached: 0, cleared: new Set(), start: 0, end: 0, ...fields };
   if (location.hash === hashOf(0)) route();
   else location.hash = hashOf(0);
 }
+const startLevel = level => start({ level, seed: level.id, pages: level.pages.map(id => ({ level, page: pages[id] })) });
+function startDaily() {
+  const date = utcDate();
+  start({ level: daily, date, seed: dailySeed(date), pages: dailyPages(levels, date).map(({ level, id }) => ({ level, page: pages[id] })) });
+}
+const replay = () => (run.date ? startDaily() : startLevel(run.level));
 
 function goHome() {
   if (!homeUnlocked()) { startLevel(levels[0]); return; }
@@ -85,7 +91,7 @@ function goHome() {
   hushToast();
   teardown();
   if (location.hash) history.pushState(null, '', location.pathname + location.search);
-  renderHome(app, { levels, isOpen, beaten: progress.beaten, play: startLevel });
+  renderHome(app, { levels, isOpen, progress, fmt, play: startLevel, daily, today: utcDate(), playDaily: startDaily });
 }
 
 function route() {
@@ -105,7 +111,8 @@ addEventListener('popstate', () => { if (!location.hash) route(); });
 
 // ---------- page ----------
 function renderPage(i) {
-  const page = run.pages[i];
+  const { page, level } = run.pages[i];
+  applyTheme(level.theme);
   const last = i + 1 === run.pages.length;
   const rng = makeRng(run.seed).fork(page.id);
   // Page vars: one value picked per run, usable as {name} in the page's text and by its traps.
@@ -114,8 +121,8 @@ function renderPage(i) {
   const next = h('a', { class: 'continue', href: hashOf(i + 1), hidden: true, text: last ? 'Leave this website →' : 'Continue →' });
   app.replaceChildren(
     h('header', { class: 'site-head' },
-      h('div', { class: 'brand', text: page.fake_brand || run.level.name }),
-      h('nav', { class: 'nav', 'aria-hidden': 'true' }, run.level.nav.map(t => h('span', { text: t }))),
+      h('div', { class: 'brand', text: page.fake_brand || level.name }),
+      h('nav', { class: 'nav', 'aria-hidden': 'true' }, level.nav.map(t => h('span', { text: t }))),
       h('div', { class: 'clock', text: `Time on site: ${fmt(elapsed())}` })),
     h('main', { class: 'article' },
       h('h1', { text: page.title }),
@@ -166,14 +173,19 @@ function renderExit() {
   hushToast();
   run.end ||= performance.now();
   const { level } = run;
-  const at = levels.indexOf(level);
-  const firstWin = !progress.beaten[level.id];
-  progress.beaten[level.id] = true;
+  const ms = Math.round(elapsed());
+  const firstWin = !run.date && !progress.beaten[level.id];
+  // Best time: per level, or for today's daily run.
+  const old = run.date ? (progress.daily.date === run.date ? progress.daily.ms : 0) : progress.best[level.id];
+  const isBest = !old || ms < old;
+  if (isBest && run.date) progress.daily = { date: run.date, ms };
+  else if (isBest) progress.best[level.id] = ms;
+  if (!run.date) progress.beaten[level.id] = true;
   save('progress', progress);
 
-  const time = fmt(elapsed());
-  const line = `I escaped ${level.name} in ${time} 🍪 ${location.origin}${location.pathname}`;
-  const copy = h('button', { class: 'btn btn-quiet', text: 'Copy your time' });
+  const time = fmt(ms);
+  const line = `Cookies ${run.date || level.name} · ${time} · ${'🍪'.repeat(run.pages.length)} ${location.origin}${location.pathname}`;
+  const copy = h('button', { class: 'btn btn-quiet copy', text: 'Copy your time' });
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(line); }
     catch {
@@ -186,18 +198,19 @@ function renderExit() {
     }
     copy.textContent = 'Copied!';
   });
-  const nextLevel = levels[at + 1];
+  const nextLevel = run.date ? null : levels[levels.indexOf(level) + 1];
   app.replaceChildren(h('main', { class: 'exit' },
     h('h1', { class: 'big', text: level.exit.title }),
     h('p', { text: level.exit.body }),
     h('div', { class: 'time', text: time }),
-    h('p', { class: 'byline', text: 'Time spent escaping' }),
+    h('p', { class: 'byline', text: isBest ? (old ? `New best! It was ${fmt(old)}.` : 'Your first time. It can only get better.') : `Your best is ${fmt(old)}.` }),
+    h('p', { class: 'share-line', text: line }),
     firstWin && nextLevel && h('p', { class: 'unlocked', text: `New site unlocked: ${nextLevel.icon} ${nextLevel.name}` }),
     h('div', { class: 'row' },
       h('button', { class: 'btn btn-primary to-home', text: 'Open a new tab', onclick: goHome }),
       nextLevel && h('button', { class: 'btn btn-quiet next-level', text: `Visit ${nextLevel.name}`, onclick: () => startLevel(nextLevel) }),
       copy,
-      h('button', { class: 'btn btn-quiet again', text: 'Play again', onclick: () => startLevel(level) }))));
+      h('button', { class: 'btn btn-quiet again', text: 'Play again', onclick: replay }))));
 }
 
 route();

@@ -37,3 +37,6 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-22 | #7 `loader` type, one trick per mode: reverse = `do_opposite` (press Stop), stall99 = `look_away` (touch nothing for `idle_ms`), wiggle = `wiggle` (mouse, finger, or alternate arrow keys) | Each works by mouse, touch and keyboard | |
 | 2026-12-22 | The small print always carries the clue; after `fake_load_ms` x 3 the bar spells the trick out | #7: never longer than that without a hint | |
 | 2026-12-22 | Level 5 is "SafeDownloadz" (download site), the last level for now | Loaders are the most physical traps, so they close the game | |
+| 2026-12-22 | #8 Daily is its own button on the level select (so it needs level 1 beaten first). It plays one page from each level, in level order, seeded by the UTC date; the date also changes the details inside each trap | Dan chose a separate Daily button. One page per level keeps the difficulty curve the same every day | design.md open question on daily seeds |
+| 2026-12-22 | The daily can show traps from levels you haven't unlocked | Everyone has to get the same run | |
+| 2026-12-22 | Best times: one per level, one for today's daily. Share line: `Cookies <date or level> · m:ss · 🍪 per page · link` | #8 format | |

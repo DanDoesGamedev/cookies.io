@@ -1,32 +1,23 @@
-// A button that runs away from the pointer, inside a bounding box.
+// A button that runs away from the pointer, inside a bounding box. Rules are in core/flee.js; this moves the element.
 //   cornerable: true  -> if it can't get further away (a corner), it gives up and can be clicked.
 //   cornerable: false -> it teleports somewhere far instead (never catchable by pointer).
-// Returns { destroy, isCornered, jump }.
-
-const OFFSETS = [0, Math.PI / 4, -Math.PI / 4, Math.PI / 2, -Math.PI / 2];
+// Returns { destroy, isArmed, isCornered, jump, push }.
+import { clampInside, inCorner, jumpAway, stepFlee } from './core/flee.js';
 
 export function makeFleer(btn, { getBounds, tunables, rng, cornerable, fixed = false, touchDelayMs = 0, onTouchDown }) {
   const dist = tunables.flee_distance_px;
   const step = tunables.flee_step_px;
   btn.style.transition = `left ${tunables.flee_transition_ms}ms, top ${tunables.flee_transition_ms}ms`;
   let cornered = false;
-  let escapedOnce = false;
+  let escapedOnce = false; // it starts life in a corner (top-right X), so the first time it's trapped it escapes anyway
   let armed = false;
   let detached = !fixed;
 
-  const centre = () => {
+  const me = () => {
     const r = btn.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height };
   };
-
-  function clamp(x, y, c) {
-    const b = getBounds();
-    const pad = 2;
-    return {
-      x: Math.min(Math.max(x, b.left + c.w / 2 + pad), b.right - c.w / 2 - pad),
-      y: Math.min(Math.max(y, b.top + c.h / 2 + pad), b.bottom - c.h / 2 - pad),
-    };
-  }
+  const setCornered = on => { cornered = on; btn.classList.toggle('cornered', on); };
 
   function place(x, y, c) {
     if (!detached) {
@@ -50,50 +41,42 @@ export function makeFleer(btn, { getBounds, tunables, rng, cornerable, fixed = f
   }
 
   function jump(px, py) {
-    const c = centre();
-    const b = getBounds();
-    let best = null;
-    for (let i = 0; i < 24; i++) {
-      const t = clamp(b.left + rng.next() * (b.right - b.left), b.top + rng.next() * (b.bottom - b.top), c);
-      const d = Math.hypot(t.x - px, t.y - py);
-      if (!best || d > best.d) best = { ...t, d };
-      if (d > dist * 2.5) break;
-    }
-    place(best.x, best.y, c);
+    const c = me();
+    const t = jumpAway(c, px, py, getBounds(), dist, rng);
+    place(t.x, t.y, c);
+    setCornered(false);
+    escapedOnce = true;
   }
 
   function flee(px, py) {
-    const c = centre();
-    const d = Math.hypot(c.x - px, c.y - py);
-    if (d > dist) {
-      if (cornered) { cornered = false; btn.classList.remove('cornered'); }
-      return;
-    }
+    const c = me();
+    const t = stepFlee(c, px, py, getBounds(), { dist, step });
+    if (!t) { if (cornered) setCornered(false); return; }
     if (cornered) return;
-    const base = d < 1 ? 0 : Math.atan2(c.y - py, c.x - px);
-    let best = null;
-    for (const off of OFFSETS) {
-      const a = base + off;
-      const t = clamp(c.x + Math.cos(a) * step, c.y + Math.sin(a) * step, c);
-      const nd = Math.hypot(t.x - px, t.y - py);
-      if (!best || nd > best.nd + 0.5) best = { ...t, nd };
-    }
-    if (best.nd < d + 4) {
-      // It starts life in a corner (top-right X), so the first time it's trapped it escapes anyway.
-      if (cornerable && escapedOnce) { cornered = true; btn.classList.add('cornered'); return; }
-      escapedOnce = true;
-      jump(px, py);
-      return;
-    }
-    escapedOnce = true;
-    place(best.x, best.y, c);
+    if (!t.stuck) { escapedOnce = true; place(t.x, t.y, c); }
+    else if (cornerable && escapedOnce) setCornered(true);
+    else jump(px, py);
+  }
+
+  // Keyboard herding: the arrow keys shove it one step. Two walls at once = cornered.
+  // Tracks its own target, so key repeat doesn't read a half-finished slide.
+  let target = null;
+  function push(dx, dy) {
+    const c = me();
+    if (!escapedOnce) { jump(c.x, c.y); target = null; return; }
+    const b = getBounds();
+    const from = target || c;
+    target = clampInside(c, b, from.x + dx * step, from.y + dy * step);
+    place(target.x, target.y, c);
+    setCornered(inCorner({ ...c, ...target }, b));
   }
 
   let touchTimer = 0;
-  const onMove = e => { if (e.pointerType !== 'touch') flee(e.clientX, e.clientY); };
+  const onMove = e => { if (e.pointerType !== 'touch') { target = null; flee(e.clientX, e.clientY); } };
   const onDown = e => {
     if (e.pointerType === 'touch' && onTouchDown && onTouchDown(e)) return;
     armed = false;
+    target = null;
     if (e.pointerType === 'touch' && touchDelayMs) {
       const { clientX: x, clientY: y } = e;
       clearTimeout(touchTimer);
@@ -109,7 +92,9 @@ export function makeFleer(btn, { getBounds, tunables, rng, cornerable, fixed = f
 
   return {
     isArmed: () => armed,
-    jump,
+    isCornered: () => cornered,
+    jump: (px, py) => { target = null; jump(px, py); },
+    push,
     destroy() {
       clearTimeout(touchTimer);
       document.removeEventListener('pointermove', onMove);

@@ -28,4 +28,5 @@ export const { chromium } = createRequire(import.meta.url)('playwright');
 export const DEVICES = {
   desktop: { viewport: { width: 1280, height: 800 } },
   phone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true },
+  keyboard: { viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }, // never touches a pointer
 };

@@ -1,34 +1,44 @@
-// Plays Cookies end to end in headless Chromium: desktop (mouse + keyboard) and phone (390x844, touch).
+// Plays Cookies end to end in headless Chromium: desktop (mouse), phone (390x844, touch) and keyboard only.
 //   node test/play.mjs [--shots DIR]        needs Playwright with Chromium
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { serve, chromium, DEVICES } from './lib/browser.mjs';
-import { solvers } from './lib/solve.mjs';
+import { solvers, keyboardSolvers, tabTo } from './lib/solve.mjs';
 import { data } from './lib/load.mjs';
 
 const levels = data('levels');
 const at = process.argv.indexOf('--shots');
 const SHOTS = at > 0 ? process.argv[at + 1] : null;
+// AXE: path to axe.min.js (npm i axe-core somewhere) to check every screen against WCAG A/AA.
+const { AXE } = process.env;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 
 async function look(page, name) {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png` });
   const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   assert.ok(sw <= iw, `${name}: sideways scroll (${sw} > ${iw})`);
+  if (AXE) {
+    await page.addScriptTag({ path: AXE });
+    const bad = await page.evaluate(async () => (await axe.run({ exclude: ['#ddgd-version', '#toast'] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations
+      .map(v => `${v.id}: ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(' | ')}`));
+    assert.deepEqual(bad, [], `${name}: accessibility`);
+  }
 }
 
 async function playLevel(page, tag, level) {
   const touch = tag === 'phone';
+  const keyboard = tag === 'keyboard';
   for (let n = 1; !(await page.locator('.exit').count()); n++) {
     assert.ok(n < 40, 'run never ended');
     if (await page.locator('.trap-layer').count()) {
       const { trap, trick } = await page.locator('.trap-layer').evaluate(el => ({ ...el.dataset }));
       await look(page, `${tag}-${level}-${String(n).padStart(2, '0')}-${trap}`);
       page.midTrap = label => look(page, `${tag}-${level}-${String(n).padStart(2, '0')}-${trap}-${label}`); // extra frame mid-solve
-      await solvers[trick](page, touch);
-      await page.waitForFunction(old => document.querySelector('.trap-layer')?.dataset.trap !== old, trap);
+      await (keyboard ? keyboardSolvers : solvers)[trick](page, touch);
+      await page.waitForFunction(old => document.querySelector('.trap-layer')?.dataset.trap !== old, trap, { timeout: 12000 });
     } else {
-      await page.locator('.continue:visible').click();
+      if (keyboard) { await tabTo(page, '.continue'); await page.keyboard.press('Enter'); }
+      else await page.locator('.continue:visible').click();
       await page.waitForSelector('.trap-layer, .exit', { state: 'attached' });
     }
   }

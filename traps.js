@@ -87,7 +87,7 @@ function popup(root, trap, ctx) {
   const c = trap.copy;
   const p = trap.params || {};
   const id = `t-${trap.id}`;
-  const x = h('button', { class: 'x', 'aria-label': c.close_label, text: '✕' });
+  const x = h('button', { class: 'x', 'aria-label': `${c.close_label}. It runs away: push it into a corner with the arrow keys, then press Enter.`, text: '✕' });
   const cta = h('button', { class: 'btn btn-primary', text: c.cta });
   const el = h('div', { class: 'trap popup', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': id,
                         style: { '--w': `${p.width}px`, '--h': `${p.height}px` } },
@@ -112,12 +112,19 @@ function popup(root, trap, ctx) {
 
   x.addEventListener('click', e => {
     if (isKeyboardClick(e)) {
+      if (fleer.isCornered()) { ctx.done(); return; }
       ctx.toast(c.keyboard_toast);
       const r = x.getBoundingClientRect();
       fleer.jump(r.left, r.top);
       return;
     }
     if (fleer.isArmed()) ctx.done();
+  });
+  const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  x.addEventListener('keydown', e => {
+    if (!ARROWS[e.key]) return;
+    e.preventDefault();
+    fleer.push(...ARROWS[e.key]);
   });
   cta.addEventListener('click', () => { ctx.toast(c.cta_toast); shake(el); });
 

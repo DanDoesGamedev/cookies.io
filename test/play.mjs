@@ -84,6 +84,15 @@ async function firstVisit(browser, base, tag) {
   await page.locator('.how').click();
   await look(page, `${tag}-howto`);
   await page.locator('.howto .btn').click();
+  await page.locator('.open-settings').click();
+  await page.locator('.settings .btn', { hasText: 'Text size' }).click();
+  await page.locator('.settings .btn', { hasText: 'Sound' }).click();
+  await look(page, `${tag}-settings`);
+  await page.locator('.settings .btn', { hasText: 'Done' }).click();
+  await page.reload();
+  await page.waitForSelector('.newtab');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--text-scale')), '1.15', 'settings must survive a reload');
+  await look(page, `${tag}-select-large`);
   for (const [i, level] of levels.entries()) assert.equal(await page.locator(`[data-level="${level.id}"]`).isEnabled(), i <= 1, `${level.id}: wrong lock state`);
   await finish();
 }

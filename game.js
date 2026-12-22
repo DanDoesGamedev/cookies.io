@@ -5,10 +5,12 @@ import { makeRng } from './rng.js';
 import { load, save } from './store.js';
 import { renderHome } from './home.js';
 import { intro, hintButton, howTo } from './help.js';
+import { initAudio, sfx } from './audio.js';
+import { applySettings, calm, openSettings, settingsItems } from './settings.js';
 import { dailyPages, dailySeed, utcDate } from './core/daily.js';
 
 const fetchData = f => fetch(`data/${f}.json`).then(r => r.json());
-const [tunables, levels, daily, pageRows, trapRows, lists, help, hints] = await Promise.all(['tunables', 'levels', 'daily', 'pages', 'traps', 'lists', 'help', 'hints'].map(fetchData));
+const [tunables, levels, daily, pageRows, trapRows, lists, help, hints, sounds] = await Promise.all(['tunables', 'levels', 'daily', 'pages', 'traps', 'lists', 'help', 'hints', 'sounds'].map(fetchData));
 const traps = Object.fromEntries(trapRows.map(t => [t.id, t]));
 const pages = Object.fromEntries(pageRows.map(p => [p.id, p]));
 
@@ -20,6 +22,11 @@ for (const t of trapRows) {
 }
 for (const p of pageRows) for (const id of p.traps) if (!traps[id]) console.error(`pages.json: "${p.id}" uses missing trap "${id}"`);
 for (const l of levels) for (const id of l.pages) if (!pages[id]) console.error(`levels.json: "${l.id}" uses missing page "${id}"`);
+
+initAudio(sounds);
+applySettings();
+// Every button clicks, unless it makes its own noise first.
+addEventListener('click', e => { if (e.target.closest?.('button, a')) sfx('click'); }, { capture: true });
 
 const app = document.getElementById('app');
 const toastEl = document.getElementById('toast');
@@ -88,13 +95,19 @@ function startDaily() {
 }
 const replay = () => (run.date ? startDaily() : startLevel(run.level));
 
+function resetProgress() {
+  Object.assign(progress, { beaten: {}, best: {}, daily: {}, introSeen: false });
+  save('progress', progress);
+  goHome();
+}
+
 function goHome() {
   if (!homeUnlocked()) { startLevel(levels[0]); return; }
   run = null;
   hushToast();
   teardown();
   if (location.hash) history.pushState(null, '', location.pathname + location.search);
-  renderHome(app, { levels, isOpen, progress, fmt, play: startLevel, daily, today: utcDate(), playDaily: startDaily, howTo: () => howTo(help.howto) });
+  renderHome(app, { levels, isOpen, progress, fmt, play: startLevel, daily, today: utcDate(), playDaily: startDaily, howTo: () => howTo(help.howto), settings: () => openSettings({ onReset: resetProgress }) });
 }
 
 function route() {
@@ -126,11 +139,15 @@ function renderPage(i) {
     h('header', { class: 'site-head' },
       h('div', { class: 'brand', text: page.fake_brand || level.name }),
       h('nav', { class: 'nav', 'aria-hidden': 'true' }, level.nav.map(t => h('span', { text: t }))),
+      h('div', { class: 'page-no', text: `Page ${i + 1} of ${run.pages.length}` }),
       h('div', { class: 'clock', text: `Time on site: ${fmt(elapsed())}` })),
     h('main', { class: 'article' },
       h('h1', { text: page.title }),
       h('div', { class: 'byline', text: page.byline }),
-      page.body.map((para, k) => [h('p', { text: para }), k === 0 && h('div', { class: 'ad-slot', 'aria-hidden': 'true', text: 'ADVERTISEMENT' })]),
+      h('figure', { class: 'photo' },
+        h('div', { class: 'photo-art', 'aria-hidden': 'true', style: { background: page.photo.colour } }, [...new Intl.Segmenter().segment(page.photo.icons)].map(s => h('span', { text: s.segment }))),
+        h('figcaption', { text: page.photo.caption })),
+      page.body.map((para, k) => [h('p', { text: para }), k === 0 && h('div', { class: 'ad-slot', 'aria-hidden': 'true' }, h('small', { text: 'ADVERTISEMENT' }), h('b', { text: rng.fork('ad').pick(lists.ads) }))]),
       page.faq && h('section', { class: 'faq' }, page.faq.map(f => h('details', {}, h('summary', { text: f.q }), h('p', { text: template(f.a, vars) })))),
       next),
   );
@@ -158,6 +175,7 @@ function renderPage(i) {
     if (k >= page.traps.length) {
       layer.remove();
       run.cleared.add(page.id);
+      sfx('clear');
       run.reached = Math.max(run.reached, i + 1);
       reveal();
       return;
@@ -227,6 +245,7 @@ function renderExit() {
     }
     copy.textContent = 'Copied!';
   });
+  sfx('win');
   const nextLevel = run.date ? null : levels[levels.indexOf(level) + 1];
   app.replaceChildren(h('main', { class: 'exit' },
     h('h1', { class: 'big', tabindex: '-1', text: level.exit.title }),
@@ -240,6 +259,13 @@ function renderExit() {
       nextLevel && h('button', { class: 'btn btn-quiet next-level', text: `Visit ${nextLevel.name}`, onclick: () => startLevel(nextLevel) }),
       copy,
       h('button', { class: 'btn btn-quiet again', text: 'Play again', onclick: replay }))));
+  if (!calm()) {
+    const icon = level.icon;
+    app.append(h('div', { class: 'confetti', 'aria-hidden': 'true' }, Array.from({ length: tunables.confetti }, (_, k) => h('span', {
+      text: k % 3 ? '🍪' : icon,
+      style: { left: `${Math.random() * 100}%`, animationDelay: `${Math.random() * 0.9}s`, fontSize: `${16 + Math.random() * 20}px` },
+    }))));
+  }
   app.querySelector('h1').focus({ preventScroll: true });
 }
 
@@ -249,6 +275,7 @@ let pausedAt = 0;
 window.DDGDMenu?.setup({
   playing: () => !!run && !run.end,
   toTitle: goHome,
+  settings: settingsItems,
   onPause: () => { pausedAt = performance.now(); },
   onResume: () => { const now = performance.now(); if (run?.start) run.start = Math.min(now, run.start + now - pausedAt); },
 });

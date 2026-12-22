@@ -2,6 +2,7 @@
 //   cornerable: true  -> if it can't get further away (a corner), it gives up and can be clicked.
 //   cornerable: false -> it teleports somewhere far instead (never catchable by pointer).
 // Returns { destroy, isArmed, isCornered, jump, push }.
+import { sfx } from './audio.js';
 import { clampInside, inCorner, jumpAway, stepFlee } from './core/flee.js';
 
 export function makeFleer(btn, { getBounds, tunables, rng, cornerable, fixed = false, touchDelayMs = 0, onTouchDown }) {
@@ -17,9 +18,10 @@ export function makeFleer(btn, { getBounds, tunables, rng, cornerable, fixed = f
     const r = btn.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height };
   };
-  const setCornered = on => { cornered = on; btn.classList.toggle('cornered', on); };
+  const setCornered = on => { if (on && !cornered) sfx('cornered'); cornered = on; btn.classList.toggle('cornered', on); };
 
   function place(x, y, c) {
+    sfx('whoosh');
     if (!detached) {
       // First move of a button sitting in normal flow: pin it where it is, then animate.
       btn.style.position = 'fixed';

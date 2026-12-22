@@ -1,6 +1,7 @@
 // Newsletter popup that multiplies. Trick `real_unsubscribe`: one popup's footer link is honest; it closes them all.
 // Real <dialog>s, opened with show() rather than showModal(): a modal would lock out the hub's pause menu.
 import { h, shake } from '../dom.js';
+import { sfx } from '../audio.js';
 import { makePopups } from '../core/popups.js';
 
 export function newsletter(root, trap, ctx) {
@@ -29,7 +30,8 @@ export function newsletter(root, trap, ctx) {
     els.set(pop.id, { el, link, decoy });
     root.append(el);
     el.show();
-    const r = el.getBoundingClientRect();
+    sfx('pop');
+    const r = { width: el.offsetWidth, height: el.offsetHeight }; // not the rect: it's mid pop-in
     const top = 60; // clear of the menu button
     const spare = { x: Math.max(0, innerWidth - r.width - 12), y: Math.max(0, innerHeight - r.height - top - 12) };
     const first = pop.id === 0;

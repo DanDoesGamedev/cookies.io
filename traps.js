@@ -4,6 +4,7 @@
 
 import { h, isKeyboardClick, shake, template } from './dom.js';
 import { makeFleer } from './flee.js';
+import { sfx } from './audio.js';
 import { makeToggles } from './core/toggles.js';
 import { newsletter } from './traps/newsletter.js';
 import { form } from './traps/form.js';
@@ -50,10 +51,12 @@ function banner(root, trap, ctx) {
   };
   toggles.forEach((t, i) => t.input.addEventListener('change', () => {
     const back = wall.set(i, t.input.checked);
+    sfx(t.input.checked ? 'on' : 'off');
+    if (back >= 0) sfx('relapse');
     if (back >= 0) ctx.toast(template(c.relapse_toast, { name: toggles[back].name }));
     sync();
   }));
-  master.addEventListener('change', () => { wall.all(master.checked); sync(); });
+  master.addEventListener('change', () => { wall.all(master.checked); sfx(master.checked ? 'on' : 'off'); sync(); });
 
   accept.addEventListener('click', () => {
     ctx.toast(c.accept_toast);
@@ -153,6 +156,7 @@ function captcha(root, trap, ctx) {
     setTimeout(() => {
       verify.disabled = false;
       err.textContent = c.fail;
+      sfx('nope');
       promptIdx++;
       deal();
     }, ctx.tunables.captcha_fail_ms);

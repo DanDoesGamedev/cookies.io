@@ -1,5 +1,6 @@
 // Teaching: the first-visit intro card, the hint button beside every trap, and the How to play dialog.
 import { h, fill } from './dom.js';
+import { sfx } from './audio.js';
 
 // Shown once, before the very first trap. Calls done() when dismissed.
 export function intro(root, copy, done) {
@@ -31,7 +32,7 @@ export function hintButton(root, { copy, hints, nudgeMs, onUse }) {
     clearTimeout(nudge);
     btn.classList.remove('nudge');
     btn.textContent = copy.hint_button;
-    if (n > shown) { shown = n; onUse(n); }
+    if (n > shown) { sfx('hint'); shown = n; onUse(n); }
     text.textContent = `${shown}/${hints.length}: ${hints[shown - 1]}`;
     more.hidden = shown >= hints.length;
     toggle(true);

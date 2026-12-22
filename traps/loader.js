@@ -1,5 +1,6 @@
 // Fake loading bars. The trick depends on the mode: do_opposite (reverse), look_away (stall99), wiggle (wiggle).
 import { h } from '../dom.js';
+import { sfx } from '../audio.js';
 import { makeLoader } from '../core/loader.js';
 
 export function loader(root, trap, ctx) {
@@ -53,7 +54,10 @@ export function loader(root, trap, ctx) {
     bar.tick(dt);
     const p = Math.floor(bar.progress * 100);
     fillEl.style.width = `${bar.progress * 100}%`;
-    if (p !== shownPct) { shownPct = p; pct.textContent = `${p}%`; track.setAttribute('aria-valuenow', p); }
+    if (p !== shownPct) {
+      if (p > shownPct && p % 10 === 0) sfx('tick');
+      shownPct = p; pct.textContent = `${p}%`; track.setAttribute('aria-valuenow', p);
+    }
     const line = mode === 'stall99' && bar.idle > T.idle_ms * 0.4 ? c.nearly : jokes[Math.floor(clock / T.load_status_ms) % jokes.length];
     if (status.textContent !== line) status.textContent = line;
     if (bar.hint && !hint.textContent) hint.textContent = c.hint;

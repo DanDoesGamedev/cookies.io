@@ -12,7 +12,12 @@
     "traps": [
       "reject_runs",
       "consent_40"
-    ]
+    ],
+    "photo": {
+      "icons": "📜👨‍🦳📜",
+      "colour": "#c9d6cf",
+      "caption": "The man, shortly after clause 48. (Reconstruction)"
+    }
   },
   {
     "id": "p2",
@@ -25,7 +30,12 @@
     ],
     "traps": [
       "ad_runaway"
-    ]
+    ],
+    "photo": {
+      "icons": "🥼🔬🪟",
+      "colour": "#c7d5df",
+      "caption": "A website in the wild. The paragraph is behind it."
+    }
   },
   {
     "id": "p3",
@@ -37,7 +47,12 @@
     ],
     "traps": [
       "captcha_cookies"
-    ]
+    ],
+    "photo": {
+      "icons": "🤖🕵️🤖",
+      "colour": "#d6d2c4",
+      "caption": "Two of these are readers."
+    }
   },
   {
     "id": "p4",
@@ -50,7 +65,12 @@
     ],
     "traps": [
       "partners_12"
-    ]
+    ],
+    "photo": {
+      "icons": "➕📰➕",
+      "colour": "#d9cdbf",
+      "caption": "The plus sign, pictured with a smaller plus sign."
+    }
   },
   {
     "id": "p5",
@@ -64,7 +84,12 @@
     "traps": [
       "ad_runaway_small",
       "captcha_cookies"
-    ]
+    ],
+    "photo": {
+      "icons": "🧈🍪💔",
+      "colour": "#e6d3b8",
+      "caption": "Butter, before the divorce."
+    }
   },
   {
     "id": "s1",
@@ -76,7 +101,12 @@
     ],
     "traps": [
       "newsletter_multiply"
-    ]
+    ],
+    "photo": {
+      "icons": "🛍️🪧🥀",
+      "colour": "#ffe98a",
+      "caption": "Was £10. Is £9.70. Was happier."
+    }
   },
   {
     "id": "s2",
@@ -89,7 +119,12 @@
     "traps": [
       "warranty_18",
       "ad_runaway_shop"
-    ]
+    ],
+    "photo": {
+      "icons": "🌳⬜🌳",
+      "colour": "#cfe3c4",
+      "caption": "Actual product. Chair not shown, because there isn't one."
+    }
   },
   {
     "id": "s3",
@@ -102,7 +137,12 @@
     "traps": [
       "captcha_basket",
       "newsletter_flash"
-    ]
+    ],
+    "photo": {
+      "icons": "🧺🕸️🧾",
+      "colour": "#f3d9e4",
+      "caption": "Your basket, looking its best."
+    }
   },
   {
     "id": "b1",
@@ -114,7 +154,12 @@
     ],
     "traps": [
       "profiles_24"
-    ]
+    ],
+    "photo": {
+      "icons": "🎬🌍🎬",
+      "colour": "#2f4038",
+      "caption": "Season 1, episode 1, minute 0."
+    }
   },
   {
     "id": "b2",
@@ -126,7 +171,12 @@
     ],
     "traps": [
       "unsub_maze"
-    ]
+    ],
+    "photo": {
+      "icons": "🛋️🪑👻",
+      "colour": "#33413b",
+      "caption": "Everyone using your account."
+    }
   },
   {
     "id": "b3",
@@ -139,7 +189,12 @@
     "traps": [
       "newsletter_binge",
       "unsub_maze_double"
-    ]
+    ],
+    "photo": {
+      "icons": "🎥🏠🎬",
+      "colour": "#403a33",
+      "caption": "Crew arriving at your house."
+    }
   },
   {
     "id": "h1",
@@ -151,7 +206,12 @@
     ],
     "traps": [
       "captcha_support"
-    ]
+    ],
+    "photo": {
+      "icons": "☎️🌵☎️",
+      "colour": "#cfe3dc",
+      "caption": "Our phone lines are open. Nobody's near them."
+    }
   },
   {
     "id": "h2",
@@ -188,7 +248,12 @@
     ],
     "traps": [
       "chat_chippy"
-    ]
+    ],
+    "photo": {
+      "icons": "🤖🍟",
+      "colour": "#d5e6cf",
+      "caption": "Chippy. No relation."
+    }
   },
   {
     "id": "h3",
@@ -231,7 +296,12 @@
     "traps": [
       "ad_runaway_support",
       "chat_senior"
-    ]
+    ],
+    "photo": {
+      "icons": "🤵🗑️",
+      "colour": "#d9dccf",
+      "caption": "Senior Chippy with your feedback."
+    }
   },
   {
     "id": "d1",
@@ -243,7 +313,12 @@
     ],
     "traps": [
       "load_reverse"
-    ]
+    ],
+    "photo": {
+      "icons": "💾🐌",
+      "colour": "#cdd2c2",
+      "caption": "Your file, on its way."
+    }
   },
   {
     "id": "d2",
@@ -256,7 +331,12 @@
     "traps": [
       "load_wiggle",
       "ad_runaway_driver"
-    ]
+    ],
+    "photo": {
+      "icons": "📦📦📦",
+      "colour": "#d6cfc0",
+      "caption": "The installer, the installer's installer, and a spare."
+    }
   },
   {
     "id": "d3",
@@ -269,6 +349,11 @@
     "traps": [
       "newsletter_toolbar",
       "load_stall99"
-    ]
+    ],
+    "photo": {
+      "icons": "⏳👀",
+      "colour": "#ccd3d0",
+      "caption": "Stop looking at it."
+    }
   }
 ]

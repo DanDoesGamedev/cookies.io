@@ -4,10 +4,11 @@ import { TRAP_TYPES, TRICKS } from './traps.js';
 import { makeRng } from './rng.js';
 import { load, save } from './store.js';
 import { renderHome } from './home.js';
+import { intro, hintButton, howTo } from './help.js';
 import { dailyPages, dailySeed, utcDate } from './core/daily.js';
 
 const fetchData = f => fetch(`data/${f}.json`).then(r => r.json());
-const [tunables, levels, daily, pageRows, trapRows, lists] = await Promise.all(['tunables', 'levels', 'daily', 'pages', 'traps', 'lists'].map(fetchData));
+const [tunables, levels, daily, pageRows, trapRows, lists, help, hints] = await Promise.all(['tunables', 'levels', 'daily', 'pages', 'traps', 'lists', 'help', 'hints'].map(fetchData));
 const traps = Object.fromEntries(trapRows.map(t => [t.id, t]));
 const pages = Object.fromEntries(pageRows.map(p => [p.id, p]));
 
@@ -15,6 +16,7 @@ const pages = Object.fromEntries(pageRows.map(p => [p.id, p]));
 for (const t of trapRows) {
   if (!TRAP_TYPES[t.type]) console.error(`traps.json: "${t.id}" has unknown type "${t.type}"`);
   else if (!TRICKS[t.type].includes(t.trick)) console.error(`traps.json: "${t.id}" trick "${t.trick}" isn't handled by type "${t.type}"`);
+  if (!hints[t.trick]) console.error(`hints.json: no hints for trick "${t.trick}"`);
 }
 for (const p of pageRows) for (const id of p.traps) if (!traps[id]) console.error(`pages.json: "${p.id}" uses missing trap "${id}"`);
 for (const l of levels) for (const id of l.pages) if (!pages[id]) console.error(`levels.json: "${l.id}" uses missing page "${id}"`);
@@ -23,12 +25,12 @@ const app = document.getElementById('app');
 const toastEl = document.getElementById('toast');
 const touch = matchMedia('(pointer: coarse)').matches;
 
-const progress = load('progress', { beaten: {}, best: {}, daily: {} });
+const progress = load('progress', { beaten: {}, best: {}, daily: {}, introSeen: false });
 // The level select only exists once level 1 is beaten. Until then the site opens straight into level 1.
 const homeUnlocked = () => !!progress.beaten[levels[0].id];
 const isOpen = i => i === 0 || !!progress.beaten[levels[i - 1].id];
 
-let run = null;      // { level, pages: [{ level, page }], seed, date (daily only), reached, cleared, start, end }; null on the level select
+let run = null;      // { level, pages: [{ level, page }], seed, date (daily only), reached, cleared, hinted, start, end }; null on the level select
 let cleanup = null;  // tears down whatever trap is on screen
 
 // ---------- toast ----------
@@ -48,7 +50,8 @@ const fmt = ms => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
 const elapsed = () => (run?.start ? (run.end || performance.now()) - run.start : 0);
-function startTimer() { if (run && !run.start) run.start = performance.now(); }
+let introOpen = false; // reading the intro is free
+function startTimer() { if (run && !run.start && !introOpen) run.start = performance.now(); }
 addEventListener('pointerdown', startTimer, { capture: true });
 addEventListener('keydown', startTimer, { capture: true });
 setInterval(() => {
@@ -74,7 +77,7 @@ function applyTheme(theme) {
 }
 
 function start(fields) {
-  run = { reached: 0, cleared: new Set(), start: 0, end: 0, ...fields };
+  run = { reached: 0, cleared: new Set(), hinted: new Set(), start: 0, end: 0, ...fields };
   if (location.hash === hashOf(0)) route();
   else location.hash = hashOf(0);
 }
@@ -91,7 +94,7 @@ function goHome() {
   hushToast();
   teardown();
   if (location.hash) history.pushState(null, '', location.pathname + location.search);
-  renderHome(app, { levels, isOpen, progress, fmt, play: startLevel, daily, today: utcDate(), playDaily: startDaily });
+  renderHome(app, { levels, isOpen, progress, fmt, play: startLevel, daily, today: utcDate(), playDaily: startDaily, howTo: () => howTo(help.howto) });
 }
 
 function route() {
@@ -146,9 +149,12 @@ function renderPage(i) {
   app.append(layer);
   let k = 0;
   let unmount = null;
+  let dropHints = null;
   const mountNext = () => {
     unmount?.();
     unmount = null;
+    dropHints?.();
+    dropHints = null;
     if (k >= page.traps.length) {
       layer.remove();
       run.cleared.add(page.id);
@@ -165,14 +171,30 @@ function renderPage(i) {
     unmount = mine;
     layer.dataset.trap = trap.id;
     layer.dataset.trick = trap.trick;
+    dropHints = hintButton(layer, {
+      copy: help,
+      hints: (touch && hints[trap.trick].touch) || hints[trap.trick].hints,
+      nudgeMs: tunables.hint_nudge_ms,
+      onUse: () => run.hinted.add(page.id),
+    });
     // Behind a blur the page is out of reach for everyone, so Tab and screen readers skip it too.
     article.inert = !TRAP_TYPES[trap.type].docked;
     // Move focus into the trap so its title is read out and Tab starts there.
     const box = layer.querySelector('.trap');
     if (!box.contains(document.activeElement)) { box.tabIndex = -1; box.focus({ preventScroll: true }); }
   };
-  mountNext();
-  cleanup = () => { unmount?.(); unmount = null; document.body.classList.remove('blocked', 'docked'); };
+  if (progress.introSeen) mountNext();
+  else {
+    introOpen = article.inert = true;
+    unmount = intro(layer, help.intro, () => {
+      introOpen = false;
+      progress.introSeen = true;
+      save('progress', progress);
+      startTimer();
+      mountNext();
+    });
+  }
+  cleanup = () => { unmount?.(); unmount = null; dropHints?.(); document.body.classList.remove('blocked', 'docked'); };
 }
 
 // ---------- exit ----------
@@ -191,7 +213,7 @@ function renderExit() {
   save('progress', progress);
 
   const time = fmt(ms);
-  const line = `Cookies ${run.date || level.name} · ${time} · ${'🍪'.repeat(run.pages.length)} ${location.origin}${location.pathname}`;
+  const line = `Cookies ${run.date || level.name} · ${time} · ${run.pages.map(p => (run.hinted.has(p.page.id) ? '💡' : '🍪')).join('')} ${location.origin}${location.pathname}`;
   const copy = h('button', { class: 'btn btn-quiet copy', text: 'Copy your time' });
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(line); }

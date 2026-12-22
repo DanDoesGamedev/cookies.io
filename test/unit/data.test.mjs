@@ -35,3 +35,11 @@ test('every level theme defines the same keys', () => {
   const keys = Object.keys(levels[0].theme).sort();
   for (const l of levels) assert.deepEqual(Object.keys(l.theme).sort(), keys, l.id);
 });
+
+test('every trick has three hints', () => {
+  const hints = data('hints');
+  for (const t of traps) {
+    assert.equal(hints[t.trick]?.hints.length, 3, t.trick);
+    if (hints[t.trick].touch) assert.equal(hints[t.trick].touch.length, 3, `${t.trick} (touch)`);
+  }
+});

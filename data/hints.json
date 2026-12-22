@@ -1,0 +1,35 @@
+{
+  "reject_runs": {
+    "hints": ["The button is scared of the mouse. What else can press a button?", "The small print respects keyboard users.", "Press Tab until “No thanks” is outlined, then press Enter."],
+    "touch": ["One finger scares it. The small print mentions how many it needs.", "Two-factor authentication means two fingers.", "Hold one finger anywhere on the screen, then tap the “No thanks” button with another."]
+  },
+  "master_toggle": {
+    "hints": ["Turning them off one by one is what they want.", "The list is longer than it looks. What's at the very bottom?", "Scroll the list to the end, turn off the small grey switch, then press the save button."]
+  },
+  "corner_the_x": {
+    "hints": ["You can't outrun it, but the box has walls.", "Come at it from the middle so that it backs into a corner.", "Chase the X into any corner. When it turns pink it has given up, so click it. On a keyboard, use the arrow keys, then Enter."],
+    "touch": ["You can't outrun it, but the box has walls.", "Tap just beside it, on the side nearer the middle, to push it into a corner.", "Keep tapping next to the X until it's stuck in a corner and turns pink. Then tap it."]
+  },
+  "audio_link": {
+    "hints": ["Maybe nobody has ever passed this test.", "There's another way to prove yourself, in small text.", "Press the small 🔊 link at the bottom left, then do as you're told. It trusts you."]
+  },
+  "real_unsubscribe": {
+    "hints": ["Closing them only makes more. Look at the bottom of each one.", "Most of the small links are jokes. One says exactly what you want.", "Close a few until a link says only “Unsubscribe”, then press that link."]
+  },
+  "grey_link": {
+    "hints": ["The big buttons are going round in circles.", "Read what each button really says. The quieter ones move you forward.", "Take the white button on steps 1 and 2 (pick a reason first). On step 3, press the small grey link that says you're leaving."]
+  },
+  "magic_phrase": {
+    "hints": ["The bot can't help you. The page behind it might.", "Open the questions in the FAQ. One of them says more than it should.", "Open every FAQ answer until you find a phrase in “quotes”, then type it to the bot."]
+  },
+  "do_opposite": {
+    "hints": ["Does it do what you tell it?", "It does the opposite. So what should you ask for?", "Press “Stop loading” again and again, quickly."]
+  },
+  "look_away": {
+    "hints": ["A watched progress bar never loads.", "It notices every move and every key press.", "Once it reaches 99%, take your hands off everything for about 4 seconds."]
+  },
+  "wiggle": {
+    "hints": ["It only moves when you do.", "It runs on wiggling. Faster is better.", "Shake the mouse quickly, or alternate the left and right arrow keys."],
+    "touch": ["It only moves when you do.", "It runs on wiggling. Faster is better.", "Rub your finger quickly back and forth on the screen."]
+  }
+}

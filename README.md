@@ -29,7 +29,7 @@ Dark-pattern parody in the vein of *The Password Game* and *User Inyerface*.
 | Design | `specs/design.md` |
 | Decisions (append-only) | `specs/decisions.md` |
 | Project rules for agents | `CLAUDE.md` |
-| Run tests | `npm test` |
+| Run tests | `npm test` (data and logic) · `npm run play` (full browser run, needs Playwright) |
 | Hub card | `ddgd.json` (synced hourly by the hub) |
 
 Static site with no build step, deployed to GitHub Pages on push to `main`.

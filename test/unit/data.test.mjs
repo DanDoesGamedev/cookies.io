@@ -1,0 +1,25 @@
+// Content checks: every row points at something that exists.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { data } from '../lib/load.mjs';
+
+const traps = data('traps'), pages = data('pages'), lists = data('lists');
+
+test('ids are unique', () => {
+  for (const [name, rows] of Object.entries({ traps, pages })) {
+    const ids = rows.map(r => r.id);
+    assert.equal(new Set(ids).size, ids.length, `duplicate id in ${name}.json`);
+  }
+});
+
+test('every page has 1-2 traps that exist', () => {
+  const known = new Set(traps.map(t => t.id));
+  for (const p of pages) {
+    assert.ok(p.traps.length >= 1 && p.traps.length <= 2, `${p.id} has ${p.traps.length} traps`);
+    for (const id of p.traps) assert.ok(known.has(id), `${p.id} uses missing trap ${id}`);
+  }
+});
+
+test('banner lists exist', () => {
+  for (const t of traps) if (t.params?.list) assert.ok(lists[t.params.list]?.length, `${t.id}: missing list ${t.params.list}`);
+});

@@ -1,0 +1,9 @@
+{
+  "name": "cookies.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate-manifest.mjs && node --test test/unit/*.test.mjs",
+    "play": "node test/play.mjs"
+  }
+}

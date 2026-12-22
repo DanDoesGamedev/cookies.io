@@ -25,7 +25,7 @@ function banner(root, trap, ctx) {
   const master = h('input', { type: 'checkbox', role: 'switch', checked: true, 'aria-label': c.master });
 
   const accept = h('button', { class: 'btn btn-primary', text: c.accept });
-  const save = c.save ? h('button', { class: 'btn btn-quiet', text: c.save, disabled: true }) : null;
+  const save = c.save ? h('button', { class: 'btn btn-quiet save', text: c.save, disabled: true }) : null;
   const reject = c.reject ? h('button', { class: 'btn btn-quiet reject', text: c.reject }) : null;
 
   const el = h('div', { class: 'trap banner', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': id },

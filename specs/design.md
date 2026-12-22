@@ -29,8 +29,14 @@ flowchart LR
 
 ## 2. Rules
 
+### Levels
+- A **level** is one themed fake website: a run of 3-5 pages.
+- **First visit:** no title screen. The site opens straight into level 1.
+- **Beating level 1** unlocks the level select (a fake new-tab page). It is the title screen on every load after that.
+- Levels unlock **in order**: beat one to open the next. Replays are always the same run (seeded by level id).
+
 ### Pages and traps
-- The game is a run of **pages**. Each page has **1–2 traps** standing between you and the "Continue" link.
+- A level is a run of **pages**. Each page has **1–2 traps** standing between you and the "Continue" link.
 - A trap is a component with a **trick**: one thing that disables it (a hidden toggle, waiting, reading the small print, keyboard instead of mouse...).
 - Traps must be **fair**: the trick is visible on screen, just disguised.
 
@@ -47,7 +53,8 @@ flowchart LR
 | File | One row is | Key fields |
 |---|---|---|
 | `data/traps.json` | a trap | `id`, `type`, `copy`, `trick`, `params` |
-| `data/pages.json` | a page | `id`, `title`, `fake_brand`, `traps[]`, `next` |
+| `data/pages.json` | a page | `id`, `title`, `byline`, `body[]`, `traps[]`, `fake_brand` (optional) |
+| `data/levels.json` | a level | `id`, `name`, `icon`, `blurb`, `theme`, `nav[]`, `exit`, `pages[]` |
 
 `type` names a small JS component (banner, popup, form, loader, chat). New traps of an existing type are **data only**.
 
@@ -70,7 +77,10 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  S[Fake landing 'BestNews™'] --> P1[Page 1] --> P2[Page 2] --> P3[Page 3] --> P4[Page 4] --> P5[Page 5] --> E[Exit + time]
+  F[First visit] --> L1[Level 1: pages + traps] --> E[Exit + time]
+  E --> S[Level select / title]
+  R[Later visits] --> S
+  S --> L[Any unlocked level] --> E
 ```
 
 Fake brands must be **invented**. No real companies.

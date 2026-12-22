@@ -1,8 +1,8 @@
 // Trap components. One function per trap `type`; each trap row in data/traps.json picks one.
 // Signature: (root, trap, ctx) => cleanup. Call ctx.done() when the player escapes.
-// ctx = { tunables, lists, toast, touch, done }
+// ctx = { tunables, lists, toast, touch, rng, done }. Random rolls use ctx.rng (seeded), never Math.random.
 
-import { h, shuffle, isKeyboardClick, shake } from './dom.js';
+import { h, isKeyboardClick, shake } from './dom.js';
 import { makeFleer } from './flee.js';
 
 const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
@@ -51,7 +51,7 @@ function banner(root, trap, ctx) {
       if (offCount % ctx.tunables.toggle_relapse_every === 0) {
         const others = toggles.filter(o => o !== t && !o.input.checked);
         if (others.length) {
-          const back = others[Math.floor(Math.random() * others.length)];
+          const back = ctx.rng.pick(others);
           back.input.checked = true;
           ctx.toast(fill(c.relapse_toast, { name: back.name }));
         }
@@ -103,6 +103,7 @@ function popup(root, trap, ctx) {
       return { left: r.left + b, top: r.top + b, right: r.right - b, bottom: r.bottom - b };
     },
     tunables: ctx.tunables,
+    rng: ctx.rng,
     cornerable: true,
   });
 
@@ -141,7 +142,7 @@ function captcha(root, trap, ctx) {
 
   function deal() {
     promptEl.textContent = p.prompts[promptIdx % p.prompts.length];
-    grid.replaceChildren(...shuffle(p.tiles).slice(0, 9).map(t => {
+    grid.replaceChildren(...ctx.rng.shuffle(p.tiles).slice(0, 9).map(t => {
       const b = h('button', { class: 'tile', 'aria-pressed': 'false', text: t });
       b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'));
       return b;
@@ -196,6 +197,7 @@ function rejectRuns(btn, c, ctx) {
   const fleer = makeFleer(btn, {
     getBounds: () => ({ left: 0, top: 0, right: innerWidth, bottom: innerHeight }),
     tunables: ctx.tunables,
+    rng: ctx.rng,
     cornerable: false,
     fixed: true,
     touchDelayMs: ctx.tunables.touch_flee_delay_ms,

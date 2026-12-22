@@ -5,7 +5,7 @@
 
 const OFFSETS = [0, Math.PI / 4, -Math.PI / 4, Math.PI / 2, -Math.PI / 2];
 
-export function makeFleer(btn, { getBounds, tunables, cornerable, fixed = false, touchDelayMs = 0, onTouchDown }) {
+export function makeFleer(btn, { getBounds, tunables, rng, cornerable, fixed = false, touchDelayMs = 0, onTouchDown }) {
   const dist = tunables.flee_distance_px;
   const step = tunables.flee_step_px;
   btn.style.transition = `left ${tunables.flee_transition_ms}ms, top ${tunables.flee_transition_ms}ms`;
@@ -54,7 +54,7 @@ export function makeFleer(btn, { getBounds, tunables, cornerable, fixed = false,
     const b = getBounds();
     let best = null;
     for (let i = 0; i < 24; i++) {
-      const t = clamp(b.left + Math.random() * (b.right - b.left), b.top + Math.random() * (b.bottom - b.top), c);
+      const t = clamp(b.left + rng.next() * (b.right - b.left), b.top + rng.next() * (b.bottom - b.top), c);
       const d = Math.hypot(t.x - px, t.y - py);
       if (!best || d > best.d) best = { ...t, d };
       if (d > dist * 2.5) break;

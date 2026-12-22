@@ -3,10 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { data } from '../lib/load.mjs';
 
-const traps = data('traps'), pages = data('pages'), lists = data('lists');
+const traps = data('traps'), pages = data('pages'), lists = data('lists'), levels = data('levels');
 
 test('ids are unique', () => {
-  for (const [name, rows] of Object.entries({ traps, pages })) {
+  for (const [name, rows] of Object.entries({ traps, pages, levels })) {
     const ids = rows.map(r => r.id);
     assert.equal(new Set(ids).size, ids.length, `duplicate id in ${name}.json`);
   }
@@ -22,4 +22,16 @@ test('every page has 1-2 traps that exist', () => {
 
 test('banner lists exist', () => {
   for (const t of traps) if (t.params?.list) assert.ok(lists[t.params.list]?.length, `${t.id}: missing list ${t.params.list}`);
+});
+
+test('levels use existing pages, each page belongs to one level', () => {
+  const known = new Set(pages.map(p => p.id));
+  const used = levels.flatMap(l => l.pages);
+  for (const id of used) assert.ok(known.has(id), `levels.json uses missing page ${id}`);
+  assert.deepEqual([...used].sort(), [...known].sort(), 'orphan or shared page');
+});
+
+test('every level theme defines the same keys', () => {
+  const keys = Object.keys(levels[0].theme).sort();
+  for (const l of levels) assert.deepEqual(Object.keys(l.theme).sort(), keys, l.id);
 });

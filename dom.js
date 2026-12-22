@@ -1,4 +1,5 @@
 // Tiny DOM helpers shared by the engine and trap components.
+import { sfx } from './audio.js';
 
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
@@ -26,6 +27,7 @@ export function fill(el, ...children) {
 export const isKeyboardClick = e => e.detail === 0 && !e.pointerType;
 
 export function shake(el) {
+  sfx('nope');
   el.classList.remove('shake');
   void el.offsetWidth;
   el.classList.add('shake');

@@ -1,6 +1,7 @@
 // Support chatbot that dodges every request to leave. Trick `magic_phrase`: the page's FAQ gives the phrase that ends it.
 // Docked in a corner without a blur, because the page behind it is where the answer is.
 import { h, fill } from '../dom.js';
+import { sfx } from '../audio.js';
 import { makeChat } from '../core/chat.js';
 
 export function chat(root, trap, ctx) {
@@ -20,7 +21,7 @@ export function chat(root, trap, ctx) {
     log, chips, box);
   root.append(el);
 
-  const say = (who, text) => { log.append(h('p', { class: `msg ${who}`, text })); log.scrollTop = log.scrollHeight; };
+  const say = (who, text) => { if (who !== 'me') sfx('blip'); log.append(h('p', { class: `msg ${who}`, text })); log.scrollTop = log.scrollHeight; };
   const setChips = list => fill(chips, list.map(t => h('button', { class: 'chip', type: 'button', text: t, onclick: () => send(t) })));
 
   let ended = false;

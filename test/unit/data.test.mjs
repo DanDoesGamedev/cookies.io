@@ -43,3 +43,14 @@ test('every trick has three hints', () => {
     if (hints[t.trick].touch) assert.equal(hints[t.trick].touch.length, 3, `${t.trick} (touch)`);
   }
 });
+
+test('every page has a photo, and every sound the code plays exists', async () => {
+  for (const p of pages) assert.ok(p.photo?.icons && p.photo.caption && p.photo.colour, p.id);
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const root = new URL('../../', import.meta.url);
+  const files = [...readdirSync(root).filter(f => f.endsWith('.js')), ...readdirSync(new URL('traps/', root)).map(f => `traps/${f}`)];
+  const sounds = data('sounds');
+  for (const f of files) for (const call of readFileSync(new URL(f, root), 'utf8').matchAll(/sfx\(([^()]*)\)/g)) {
+    for (const [, id] of call[1].matchAll(/'(\w+)'/g)) assert.ok(sounds[id], `${f}: no sound "${id}"`);
+  }
+});

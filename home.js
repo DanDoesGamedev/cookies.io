@@ -5,7 +5,7 @@ import { h } from './dom.js';
 function thumb(level) {
   const t = level.theme;
   return h('span', { class: 'thumb', 'aria-hidden': 'true', style: { background: t.paper, color: t.ink } },
-    h('span', { class: 'thumb-head', style: { background: t.head, borderColor: t.accent, color: t.accent, font: t.brand_font }, text: level.name }),
+    h('span', { class: 'thumb-head', style: { background: t.head, borderColor: t.link, color: t.accent, font: t.brand_font }, text: level.name }),
     h('span', { class: 'thumb-icon', text: level.icon }),
     h('span', { class: 'thumb-banner' }, h('i', { style: { background: t.cta } }), h('i')));
 }

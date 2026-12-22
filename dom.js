@@ -30,3 +30,6 @@ export function shake(el) {
   void el.offsetWidth;
   el.classList.add('shake');
 }
+
+// Fills {name} slots in a line of copy.
+export const template = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');

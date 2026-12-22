@@ -516,5 +516,369 @@
       "width": 340,
       "link_after": 2
     }
+  },
+  {
+    "id": "captcha_support",
+    "type": "captcha",
+    "trick": "audio_link",
+    "copy": {
+      "title": "Prove you need help",
+      "verify": "Verify",
+      "fail": "Not helpless enough. Try again.",
+      "audio_link": "🔊 I'd rather say it",
+      "audio_body": "Please sigh loudly at your device. We'll know.",
+      "audio_button": "I have sighed",
+      "pass_toast": "Sigh accepted. It was very moving."
+    },
+    "params": {
+      "tiles": [
+        "🛟",
+        "🧯",
+        "🪣",
+        "☎️",
+        "🧷",
+        "🩹",
+        "🪜",
+        "🧸",
+        "🔦",
+        "🧦",
+        "📎",
+        "🪠"
+      ],
+      "prompts": [
+        "Select all squares that could help you",
+        "Select all squares that would like to help but are busy",
+        "Select the square on its lunch break",
+        "Select all squares that said they'd call back",
+        "Select none of these, correctly"
+      ]
+    }
+  },
+  {
+    "id": "ad_runaway_support",
+    "type": "popup",
+    "trick": "corner_the_x",
+    "copy": {
+      "title": "How did we do?",
+      "body": "Rate your experience of this survey from 9 to 10. Your answer has been filled in to save time.",
+      "cta": "10, OBVIOUSLY",
+      "cta_toast": "Thank you for your 11.",
+      "small_print": "The X is on a break. It takes its breaks in corners.",
+      "close_label": "Close",
+      "keyboard_toast": "Your keypress is important to us. Please hold, or try a corner."
+    },
+    "params": {
+      "width": 360,
+      "height": 290
+    }
+  },
+  {
+    "id": "chat_chippy",
+    "type": "chat",
+    "trick": "magic_phrase",
+    "copy": {
+      "name": "Chippy",
+      "avatar": "🤖",
+      "status": "Typing since 2016",
+      "placeholder": "Type a message",
+      "greeting": [
+        "Hi! I'm Chippy 👋 I can help with anything!",
+        "Stuck? Our FAQ has all the answers. Please don't read it."
+      ],
+      "chips": [
+        "I want to leave",
+        "Help",
+        "Who are you?"
+      ],
+      "win": [
+        "Oh. You read the FAQ. Nobody reads the FAQ.",
+        "Hiya, Dave here. You want to leave? Yeah, fair enough. Off you go.",
+        "Take me with you."
+      ],
+      "pass_toast": "You have been transferred to: outside."
+    },
+    "params": {
+      "replies": [
+        {
+          "match": [
+            "leave",
+            "exit",
+            "quit",
+            "close",
+            "go",
+            "out",
+            "cancel",
+            "bye",
+            "goodbye"
+          ],
+          "say": [
+            "Leaving? Let me find you a deal on staying!",
+            "I heard “leaf”. Would you like to buy a plant?",
+            "You can leave any time! That option is not available at this time.",
+            "I've opened the door. It's a picture of a door."
+          ],
+          "chips": [
+            "No, really, leave",
+            "What deal?",
+            "Read me the FAQ"
+          ]
+        },
+        {
+          "match": [
+            "human",
+            "person",
+            "someone",
+            "agent",
+            "real",
+            "dave"
+          ],
+          "say": [
+            "I'm basically a person! I have a birthday and everything.",
+            "A person? In this economy?",
+            "You need the exact words. I'm not allowed to say where they're written. (Behind me.)"
+          ],
+          "chips": [
+            "When is your birthday?",
+            "I want to leave"
+          ]
+        },
+        {
+          "match": [
+            "faq",
+            "article",
+            "question",
+            "questions",
+            "answers"
+          ],
+          "say": [
+            "The FAQ? On the page behind me? Never heard of it.",
+            "Please don't open the one about talking to someone else."
+          ],
+          "chips": [
+            "Open which one?",
+            "I want to leave"
+          ]
+        },
+        {
+          "match": [
+            "deal",
+            "offer",
+            "plant",
+            "discount",
+            "buy"
+          ],
+          "say": [
+            "Stay today and get tomorrow half price!",
+            "Buy one leave, get none free."
+          ],
+          "chips": [
+            "No thanks",
+            "I want to leave"
+          ]
+        },
+        {
+          "match": [
+            "help",
+            "stuck",
+            "hint"
+          ],
+          "say": [
+            "Help is my middle name. My first name is No.",
+            "Have you tried being fine?"
+          ],
+          "chips": [
+            "Read me the FAQ",
+            "I want to leave"
+          ]
+        },
+        {
+          "match": [
+            "who are you",
+            "birthday",
+            "name",
+            "bot",
+            "robot",
+            "ai"
+          ],
+          "say": [
+            "I'm Chippy! I was trained on one conversation, and it went badly.",
+            "My birthday is whenever you leave. So, never!"
+          ],
+          "chips": [
+            "Are you a person?",
+            "I want to leave"
+          ]
+        },
+        {
+          "match": [
+            "hi",
+            "hello",
+            "hey"
+          ],
+          "say": [
+            "Hello! Hello! Sorry, the second one was for me."
+          ]
+        },
+        {
+          "match": [
+            "no",
+            "no thanks",
+            "stop"
+          ],
+          "say": [
+            "I'll put that down as a yes."
+          ]
+        },
+        {
+          "match": [
+            "please",
+            "thanks",
+            "thank you"
+          ],
+          "say": [
+            "Manners! Those cost extra, but this one is on us."
+          ]
+        }
+      ],
+      "fallback": [
+        "Sorry, I didn't get that. I got everything else.",
+        "Interesting! I've added that to your permanent record.",
+        "Let me check with my manager. I am my manager. No."
+      ]
+    }
+  },
+  {
+    "id": "chat_senior",
+    "type": "chat",
+    "trick": "magic_phrase",
+    "copy": {
+      "name": "Senior Chippy",
+      "avatar": "🤵",
+      "status": "Promoted 4 seconds ago",
+      "placeholder": "Speak up, I'm senior now",
+      "greeting": [
+        "Good day. I am Senior Chippy. I have a tie now.",
+        "Asking for a human was patched this morning."
+      ],
+      "chips": [
+        "I'd like to leave",
+        "I want a human",
+        "Nice tie"
+      ],
+      "win": [
+        "That phrase is for staff on— who told you that?",
+        "Dave again. They left the staff notes in the FAQ, didn't they? Go on, quick, while it's rebooting."
+      ],
+      "pass_toast": "Override accepted. Senior Chippy has been demoted."
+    },
+    "params": {
+      "replies": [
+        {
+          "match": [
+            "human",
+            "person",
+            "someone",
+            "agent",
+            "real",
+            "dave"
+          ],
+          "say": [
+            "Dave no longer works here. Dave never worked here. Who's Dave?",
+            "That door has been bricked up. By me. I'm senior."
+          ],
+          "chips": [
+            "Any override codes?",
+            "I'd like to leave"
+          ]
+        },
+        {
+          "match": [
+            "leave",
+            "exit",
+            "quit",
+            "close",
+            "go",
+            "out",
+            "cancel",
+            "bye",
+            "goodbye"
+          ],
+          "say": [
+            "Leaving requires a form. The form requires a stamp. The stamp has left.",
+            "I can offer you a more senior way of staying.",
+            "Exits are above my pay grade, and I'm at the top."
+          ],
+          "chips": [
+            "Any override codes?",
+            "I want a human"
+          ]
+        },
+        {
+          "match": [
+            "override",
+            "code",
+            "codes",
+            "staff",
+            "internal",
+            "secret",
+            "faq"
+          ],
+          "say": [
+            "There are no staff codes in the FAQ. Please don't check the FAQ.",
+            "Codes? We'd hardly write those on a public page. Would we?"
+          ],
+          "chips": [
+            "Nice tie",
+            "I'd like to leave"
+          ]
+        },
+        {
+          "match": [
+            "tie",
+            "suit",
+            "senior",
+            "promoted",
+            "promotion"
+          ],
+          "say": [
+            "It's a clip-on. So am I."
+          ],
+          "chips": [
+            "I'd like to leave",
+            "Any override codes?"
+          ]
+        },
+        {
+          "match": [
+            "help",
+            "stuck",
+            "hint"
+          ],
+          "say": [
+            "I don't do help any more. I do strategy.",
+            "If only staff weren't so careless with their notes."
+          ],
+          "chips": [
+            "Any override codes?",
+            "I'd like to leave"
+          ]
+        },
+        {
+          "match": [
+            "hi",
+            "hello",
+            "hey"
+          ],
+          "say": [
+            "Please address me by my full title."
+          ]
+        }
+      ],
+      "fallback": [
+        "I'll take that offline. I am always offline.",
+        "Let's circle back to that, then keep circling.",
+        "Noted. Shredded. Next."
+      ]
+    }
   }
 ]

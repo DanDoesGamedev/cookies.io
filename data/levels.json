@@ -20,7 +20,8 @@
       "cta": "#1b7a3d",
       "cta_ink": "#ffffff",
       "brand_font": "900 24px/1 Georgia, 'Times New Roman', serif",
-      "title_font": "700 clamp(26px, 6vw, 38px)/1.15 Georgia, 'Times New Roman', serif"
+      "title_font": "700 clamp(26px, 6vw, 38px)/1.15 Georgia, 'Times New Roman', serif",
+      "link": "#c8102e"
     },
     "exit": {
       "title": "Thanks for accepting all cookies!",
@@ -55,7 +56,8 @@
       "cta": "#b0125b",
       "cta_ink": "#ffffff",
       "brand_font": "900 26px/1 Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif",
-      "title_font": "900 clamp(28px, 7vw, 44px)/1.05 Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif"
+      "title_font": "900 clamp(28px, 7vw, 44px)/1.05 Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif",
+      "link": "#b0125b"
     },
     "exit": {
       "title": "Your basket has been saved forever!",
@@ -88,7 +90,8 @@
       "cta": "#b83a10",
       "cta_ink": "#ffffff",
       "brand_font": "800 25px/1 'Trebuchet MS', 'Gill Sans', Verdana, sans-serif",
-      "title_font": "800 clamp(27px, 6.5vw, 40px)/1.12 'Trebuchet MS', 'Gill Sans', Verdana, sans-serif"
+      "title_font": "800 clamp(27px, 6.5vw, 40px)/1.12 'Trebuchet MS', 'Gill Sans', Verdana, sans-serif",
+      "link": "#ff8552"
     },
     "exit": {
       "title": "Your subscription has been cancelled*",
@@ -98,6 +101,40 @@
       "b1",
       "b2",
       "b3"
+    ]
+  },
+  {
+    "id": "support",
+    "name": "HelpHub 24/7",
+    "icon": "💬",
+    "blurb": "Open 24/7. That's a date, the 24th of July.",
+    "nav": [
+      "Get help",
+      "Give help",
+      "Help help",
+      "Contact (decorative)"
+    ],
+    "theme": {
+      "paper": "#eef4f2",
+      "ink": "#17302b",
+      "muted": "#4b635d",
+      "head": "#0f5c4f",
+      "head_ink": "#e4f1ed",
+      "accent": "#ffffff",
+      "cta": "#0f6b5c",
+      "cta_ink": "#ffffff",
+      "brand_font": "700 23px/1 Verdana, Geneva, sans-serif",
+      "title_font": "700 clamp(23px, 5.6vw, 33px)/1.2 Verdana, Geneva, sans-serif",
+      "link": "#0f5c4f"
+    },
+    "exit": {
+      "title": "Your ticket has been resolved!",
+      "body": "The ticket was you. Please rate being resolved."
+    },
+    "pages": [
+      "h1",
+      "h2",
+      "h3"
     ]
   }
 ]

@@ -12,5 +12,6 @@
   "two_finger_slack_px": 24,
   "popup_multiply": 2,
   "popup_cap": 9,
-  "popup_shrink": 0.94
+  "popup_shrink": 0.94,
+  "chat_reply_ms": 550
 }

@@ -880,5 +880,133 @@
         "Noted. Shredded. Next."
       ]
     }
+  },
+  {
+    "id": "load_reverse",
+    "type": "loader",
+    "trick": "do_opposite",
+    "copy": {
+      "title": "Loading exit.exe",
+      "body": "Sit back and watch your progress disappear.",
+      "small_print": "This bar does the opposite of what it's told.",
+      "hint": "It does the opposite of what it's told. So tell it to stop. A lot.",
+      "buttons": [
+        {
+          "label": "Load faster!",
+          "does": "faster",
+          "toast": "Unloading faster!"
+        },
+        {
+          "label": "Stop loading",
+          "does": "stop"
+        }
+      ],
+      "pass_toast": "You stopped it so hard that it finished."
+    },
+    "params": {
+      "mode": "reverse",
+      "list": "loading"
+    }
+  },
+  {
+    "id": "load_wiggle",
+    "type": "loader",
+    "trick": "wiggle",
+    "copy": {
+      "title": "Installing the installer",
+      "body": "Our servers are powered by enthusiasm. Yours.",
+      "small_print": "Runs on wiggling. Mouse, finger, or left and right arrow keys.",
+      "hint": "Wiggle! Shake the mouse, rub the screen, or alternate the left and right arrow keys.",
+      "pass_toast": "Installed! You can stop wiggling. You can stop now."
+    },
+    "params": {
+      "mode": "wiggle",
+      "list": "loading"
+    }
+  },
+  {
+    "id": "load_stall99",
+    "type": "loader",
+    "trick": "look_away",
+    "copy": {
+      "title": "Finishing up",
+      "body": "This will take one more second. It has been saying that for a while.",
+      "small_print": "A watched progress bar never loads. It can feel you fidgeting.",
+      "nearly": "Oh good, nobody's looking...",
+      "hint": "It's shy. Take your hands off everything and don't touch anything for a few seconds.",
+      "pass_toast": "100%! It did it while you weren't looking."
+    },
+    "params": {
+      "mode": "stall99",
+      "list": "loading"
+    }
+  },
+  {
+    "id": "ad_runaway_driver",
+    "type": "popup",
+    "trick": "corner_the_x",
+    "copy": {
+      "title": "Your computer has 1 (one) computer",
+      "body": "Our scan found a computer on your computer. Remove it now for only £39.99!",
+      "cta": "REMOVE COMPUTER",
+      "cta_toast": "Computer removed. Please close your computer.",
+      "small_print": "X.exe is not responding, except in corners.",
+      "close_label": "Close",
+      "keyboard_toast": "Keyboard not found. Press any corner to continue."
+    },
+    "params": {
+      "width": 350,
+      "height": 280
+    }
+  },
+  {
+    "id": "newsletter_toolbar",
+    "type": "newsletter",
+    "trick": "real_unsubscribe",
+    "copy": {
+      "variants": [
+        {
+          "title": "Install the Weather Toolbar?",
+          "body": "Tells you the weather inside your computer. (Warm.)",
+          "cta": "Install"
+        },
+        {
+          "title": "Install the Toolbar Toolbar?",
+          "body": "A toolbar to hold the toolbars. It's toolbars all the way up.",
+          "cta": "Install"
+        },
+        {
+          "title": "Make SafeDownloadz your homepage?",
+          "body": "And your bedroom page. And your kitchen page.",
+          "cta": "Move in"
+        },
+        {
+          "title": "Update required",
+          "body": "This popup is out of date. Two newer popups are available.",
+          "cta": "Update both"
+        },
+        {
+          "title": "Codec missing",
+          "body": "You need a codec to view this sentence.",
+          "cta": "Get codec"
+        }
+      ],
+      "small_print": "One link here really works.",
+      "real_link": "Unsubscribe",
+      "decoys": [
+        "Uninstall the uninstaller",
+        "Remind me every second",
+        "Unsubscribe.exe",
+        "Skip (install)",
+        "Decline (accept)"
+      ],
+      "cta_toast": "Installed. You'll find it everywhere.",
+      "decoy_toast": "That installed something. We're not sure what.",
+      "pass_toast": "All toolbars removed. Your window is 40% taller."
+    },
+    "params": {
+      "width": 330,
+      "link_after": 2
+    }
   }
 ]

@@ -13,5 +13,13 @@
   "popup_multiply": 2,
   "popup_cap": 9,
   "popup_shrink": 0.94,
-  "chat_reply_ms": 550
+  "chat_reply_ms": 550,
+  "fake_load_ms": 4000,
+  "load_drain": 0.5,
+  "load_push": 0.18,
+  "idle_ms": 3500,
+  "wiggle_px": 5000,
+  "wiggle_key_px": 240,
+  "wiggle_decay": 0.2,
+  "load_status_ms": 1400
 }

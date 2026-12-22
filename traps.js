@@ -7,6 +7,7 @@ import { makeFleer } from './flee.js';
 import { newsletter } from './traps/newsletter.js';
 import { form } from './traps/form.js';
 import { chat } from './traps/chat.js';
+import { loader } from './traps/loader.js';
 
 const pick = (copy, key, touch) => (touch && copy[`${key}_touch`]) || copy[key];
 
@@ -223,5 +224,5 @@ function rejectRuns(btn, c, ctx) {
   };
 }
 
-export const TRAP_TYPES = { banner, popup, captcha, newsletter, form, chat };
-export const TRICKS = { banner: ['master_toggle', 'reject_runs'], popup: ['corner_the_x'], captcha: ['audio_link'], newsletter: ['real_unsubscribe'], form: ['grey_link'], chat: ['magic_phrase'] };
+export const TRAP_TYPES = { banner, popup, captcha, newsletter, form, chat, loader };
+export const TRICKS = { banner: ['master_toggle', 'reject_runs'], popup: ['corner_the_x'], captcha: ['audio_link'], newsletter: ['real_unsubscribe'], form: ['grey_link'], chat: ['magic_phrase'], loader: ['do_opposite', 'look_away', 'wiggle'] };

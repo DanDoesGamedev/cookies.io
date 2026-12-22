@@ -116,5 +116,37 @@ async function magicPhrase(page) {
   await say(`${phrase.toUpperCase()}!!`);
 }
 
+const percent = async page => parseInt(await page.locator('.pct').innerText(), 10);
+
+async function doOpposite(page) {
+  await page.locator('[data-does="faster"]').click();
+  assert.ok(await percent(page) < 50, '"faster" must lose progress');
+  for (let i = 0; i < 12 && await page.locator('.loader').count(); i++) await page.locator('[data-does="stop"]').click({ timeout: 1000 }).catch(() => {});
+}
+
+async function wiggle(page, touch) {
+  await page.waitForTimeout(400);
+  assert.equal(await percent(page), 0, 'must not load by itself');
+  if (touch) {
+    const cdp = await page.context().newCDPSession(page);
+    const send = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 700, id: 1 }] });
+    await send('touchStart', 60);
+    for (let i = 0; i < 200 && await page.locator('.loader').count(); i++) await send('touchMove', i % 2 ? 60 : 130);
+    await send('touchEnd');
+  } else {
+    for (let i = 0; i < 200 && await page.locator('.loader').count(); i++) await page.mouse.move(i % 2 ? 200 : 270, 300);
+  }
+}
+
+async function lookAway(page) {
+  await page.waitForFunction(() => document.querySelector('.pct')?.textContent === '99%');
+  await page.waitForTimeout(1500);
+  await page.keyboard.press('Shift'); // fidgeting resets it
+  await page.waitForTimeout(2500);
+  assert.equal(await percent(page), 99, 'fidgeting must keep it stuck');
+  await page.midTrap?.('stuck');
+}
+
 export const solvers = { master_toggle: masterToggle, reject_runs: rejectRuns, corner_the_x: cornerTheX, audio_link: audioLink,
-  real_unsubscribe: realUnsubscribe, grey_link: greyLink, magic_phrase: magicPhrase };
+  real_unsubscribe: realUnsubscribe, grey_link: greyLink, magic_phrase: magicPhrase,
+  do_opposite: doOpposite, wiggle, look_away: lookAway };

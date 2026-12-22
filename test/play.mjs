@@ -21,14 +21,15 @@ async function playLevel(page, tag, level) {
   const touch = tag === 'phone';
   for (let n = 1; !(await page.locator('.exit').count()); n++) {
     assert.ok(n < 40, 'run never ended');
-    if (await page.locator('.trap').count()) {
-      const { trap, trick } = await page.locator('.trap').first().evaluate(el => ({ ...el.dataset }));
+    if (await page.locator('.trap-layer').count()) {
+      const { trap, trick } = await page.locator('.trap-layer').evaluate(el => ({ ...el.dataset }));
       await look(page, `${tag}-${level}-${String(n).padStart(2, '0')}-${trap}`);
+      page.midTrap = label => look(page, `${tag}-${level}-${String(n).padStart(2, '0')}-${trap}-${label}`); // extra frame mid-solve
       await solvers[trick](page, touch);
-      await page.waitForFunction(old => document.querySelector('.trap')?.dataset.trap !== old, trap);
+      await page.waitForFunction(old => document.querySelector('.trap-layer')?.dataset.trap !== old, trap);
     } else {
       await page.locator('.continue:visible').click();
-      await page.waitForSelector('.trap, .exit');
+      await page.waitForSelector('.trap-layer, .exit', { state: 'attached' });
     }
   }
   await look(page, `${tag}-${level}-exit`);
@@ -37,19 +38,21 @@ async function playLevel(page, tag, level) {
 
 async function run(browser, base, tag) {
   const page = await (await browser.newContext(DEVICES[tag])).newPage();
+  page.setDefaultTimeout(8000);
   const errors = [];
   page.on('console', m => m.type() === 'error' && !/404/.test(m.text()) && errors.push(m.text()));
   page.on('pageerror', e => errors.push(String(e)));
 
   // First visit: no level select, straight into level 1, and no skipping ahead.
   await page.goto(`${base}#exit`);
-  await page.waitForSelector('.trap');
+  await page.waitForSelector('.trap-layer', { state: 'attached' });
   assert.equal(await page.evaluate(() => location.hash), `#${levels[0].pages[0]}`, 'skipping to #exit should bounce to the first page');
   await playLevel(page, tag, levels[0].id);
 
   // Beating level 1 unlocks the level select, and it greets you on every load from now on.
   await page.locator('.to-home').click();
   await page.goto(`${base}#exit`);
+  await page.reload();
   await page.waitForSelector('.newtab');
   await look(page, `${tag}-select`);
   assert.ok(await page.locator('.ddgd-quit').isVisible(), 'title screen needs a Quit link');
@@ -60,7 +63,7 @@ async function run(browser, base, tag) {
     if (levels[i + 2]) assert.ok(await page.locator(`[data-level="${levels[i + 2].id}"]`).isDisabled(), 'levels must unlock in order');
     if (i === 0) continue; // already beaten above
     await tile.click();
-    await page.waitForSelector('.trap');
+    await page.waitForSelector('.trap-layer', { state: 'attached' });
     await playLevel(page, tag, level.id);
     await page.locator('.to-home').click();
   }
@@ -73,7 +76,7 @@ const hub = process.env.HUB_DIR;
 const server = await serve(undefined, hub ? { '/ddgd-menu.js': `${hub}/ddgd-menu.js`, '/ddgd-version.js': `${hub}/ddgd-version.js` } : {});
 const browser = await chromium.launch();
 try {
-  for (const tag of Object.keys(DEVICES)) await run(browser, server.url, tag);
+  await Promise.all(Object.keys(DEVICES).map(tag => run(browser, server.url, tag)));
 } finally {
   await browser.close();
   server.close();

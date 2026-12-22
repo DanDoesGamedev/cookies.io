@@ -148,9 +148,8 @@ function renderPage(i) {
     const done = () => { if (!finished) { finished = true; setTimeout(() => { if (unmount === mine) mountNext(); }); } };
     const mine = TRAP_TYPES[trap.type](layer, trap, { tunables, lists, toast, touch, rng: rng.fork(k), done });
     unmount = mine;
-    const el = layer.querySelector('.trap');
-    el.dataset.trap = trap.id;
-    el.dataset.trick = trap.trick;
+    layer.dataset.trap = trap.id;
+    layer.dataset.trick = trap.trick;
   };
   mountNext();
   cleanup = () => { unmount?.(); unmount = null; document.body.classList.remove('blocked'); };

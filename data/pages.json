@@ -65,5 +65,42 @@
       "ad_runaway_small",
       "captcha_cookies"
     ]
+  },
+  {
+    "id": "s1",
+    "title": "Mega Sale: Up to 3% Off Selected Sundays",
+    "byline": "Ends in 00:00:03 · Has ended in 00:00:03 since 2019",
+    "body": [
+      "Welcome to the sale of the century. The century has not been specified.",
+      "Every item is hand-picked by whoever was nearest. Prices shown are per corner."
+    ],
+    "traps": [
+      "newsletter_multiply"
+    ]
+  },
+  {
+    "id": "s2",
+    "title": "Garden Chair (Chair Sold Separately)",
+    "byline": "★★★★★ from one very tired reviewer · 412 people are looking at you",
+    "body": [
+      "A stunning outdoor gap where a chair could go. Pairs well with a chair.",
+      "“I bought four and still had to stand,” writes a verified standing person."
+    ],
+    "traps": [
+      "warranty_18",
+      "ad_runaway_shop"
+    ]
+  },
+  {
+    "id": "s3",
+    "title": "Checkout (Step 1 of Unclear)",
+    "byline": "Your basket: 0 items · Your subtotal: £4.99",
+    "body": [
+      "You have nothing in your basket. That qualifies you for our Nothing Protection Plan.",
+      "Delivery is free on orders over your budget."
+    ],
+    "traps": [
+      "newsletter_flash"
+    ]
   }
 ]

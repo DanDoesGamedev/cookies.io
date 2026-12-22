@@ -126,5 +126,149 @@
         "Select the square you'd save in a fire"
       ]
     }
+  },
+  {
+    "id": "newsletter_multiply",
+    "type": "newsletter",
+    "trick": "real_unsubscribe",
+    "copy": {
+      "variants": [
+        {
+          "title": "Get 10% off your next popup!",
+          "body": "Join 9 million people who couldn't find the close button either.",
+          "cta": "Sign me up"
+        },
+        {
+          "title": "Leaving so soon?",
+          "body": "You closed our popup. Here is a popup about that.",
+          "cta": "Sorry, sign me up"
+        },
+        {
+          "title": "We miss you already",
+          "body": "It has been nearly one second. Our newsletter hasn't slept.",
+          "cta": "Comfort it"
+        },
+        {
+          "title": "Was it something we sent?",
+          "body": "We can send it again, louder.",
+          "cta": "Send it louder"
+        },
+        {
+          "title": "One popup is lonely",
+          "body": "That's why we ship them in pairs.",
+          "cta": "Adopt a pair"
+        },
+        {
+          "title": "You've been pre-subscribed",
+          "body": "To save you time, we've already typed your email address. We guessed.",
+          "cta": "Good guess"
+        }
+      ],
+      "small_print": "One of these links is honest.",
+      "real_link": "Unsubscribe",
+      "decoys": [
+        "Subscribe harder",
+        "Unsubscribe later",
+        "Un-unsubscribe",
+        "Unsubscribe a friend",
+        "Pause for 4 seconds",
+        "Resubscribe"
+      ],
+      "cta_toast": "Subscribed! Twice, to be safe.",
+      "decoy_toast": "That link did something. Not that, though.",
+      "pass_toast": "Unsubscribed. The popups are very upset."
+    },
+    "params": {
+      "width": 340,
+      "link_after": 1
+    }
+  },
+  {
+    "id": "newsletter_flash",
+    "type": "newsletter",
+    "trick": "real_unsubscribe",
+    "copy": {
+      "variants": [
+        {
+          "title": "FLASH SALE on flash sales",
+          "body": "Blink and you'll be charged for blinking.",
+          "cta": "Blink now"
+        },
+        {
+          "title": "Your discount is crying",
+          "body": "SAVE0 was going to save you 0. Now it won't.",
+          "cta": "Hug the discount"
+        },
+        {
+          "title": "Spin the wheel!",
+          "body": "Every slice says “newsletter”.",
+          "cta": "Spin"
+        },
+        {
+          "title": "Text alerts?",
+          "body": "We'd love to know where your phone sleeps.",
+          "cta": "Under my pillow"
+        },
+        {
+          "title": "Rate this popup",
+          "body": "Your last popup scored 11 out of 10. Can you beat it?",
+          "cta": "12 out of 10"
+        }
+      ],
+      "small_print": "Honest links take a while to turn up.",
+      "real_link": "Unsubscribe",
+      "decoys": [
+        "Resubscribe",
+        "Pause for 4 seconds",
+        "Unsubscribe a friend",
+        "Un-unsubscribe",
+        "Unsubscribe later",
+        "Subscribe harder"
+      ],
+      "cta_toast": "Lovely. That's four newsletters now.",
+      "decoy_toast": "Closer! (It wasn't closer.)",
+      "pass_toast": "Unsubscribed from everything, including the sale."
+    },
+    "params": {
+      "width": 320,
+      "link_after": 3
+    }
+  },
+  {
+    "id": "warranty_18",
+    "type": "banner",
+    "trick": "master_toggle",
+    "copy": {
+      "title": "Protect your purchase (you haven't made one)",
+      "body": "We've added 18 optional extras to your empty basket. Remove any you don't want, one at a time, slowly.",
+      "small_print": "To remove everything, scroll past everything.",
+      "accept": "Keep all 18",
+      "save": "Remove extras",
+      "master": "No extras, no warranty, no warranty on the warranty",
+      "accept_toast": "Great choice! Your warranty now has a warranty.",
+      "relapse_toast": "{name} is on offer, so we put it back."
+    },
+    "params": {
+      "toggles": 18,
+      "list": "extras"
+    }
+  },
+  {
+    "id": "ad_runaway_shop",
+    "type": "popup",
+    "trick": "corner_the_x",
+    "copy": {
+      "title": "Wait! Someone in Hull just bought this",
+      "body": "They seem happy. You could be happy. You could be in Hull.",
+      "cta": "MAKE ME HULL",
+      "cta_toast": "You are now 4% Hull.",
+      "small_print": "Close button on the run. Last seen avoiding corners.",
+      "close_label": "Close",
+      "keyboard_toast": "The keyboard aisle is closed. Try corners."
+    },
+    "params": {
+      "width": 380,
+      "height": 300
+    }
   }
 ]

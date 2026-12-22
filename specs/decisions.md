@@ -26,3 +26,6 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-22 | No `title` passed to `DDGDMenu.setup`: first-timers have Quit in the ☰ menu, everyone else also has it on the level select | Follows from "no title until level 1 is beaten" | |
 | 2026-12-22 | All randomness goes through `rng.js` (seeded, one fork per page and trap). A level's seed is its id, so replays are identical | Fair best times; needed for the daily run (#8) | |
 | 2026-12-22 | Saves live in `localStorage` as `cookies.v1.<slot>` via `store.js`, never throwing | Hub template key style (DDGD.io #2) | |
+| 2026-12-22 | #4 `newsletter` type, trick `real_unsubscribe`: closing a popup opens `popup_multiply` more (cap `popup_cap`), so closing never wins. After `link_after` closes, one popup's footer link says exactly "Unsubscribe"; the decoys never do | Honest link is always readable, and the first popup has none so everyone gets the joke once | |
+| 2026-12-22 | Popups are real `<dialog>`s opened with `show()`, not `showModal()` | A modal dialog makes the hub's pause menu unreachable | |
+| 2026-12-22 | Level 2 is "Bargain Burrow" (shop). `test/play.mjs` finds the current trap from `data-trap` / `data-trick` on the trap layer | One level per new trap idea | |

@@ -64,6 +64,13 @@ body.no-touch-gestures { touch-action: none; }
      font-size: 22px; line-height: 44px; padding: 0; cursor: pointer; color: #444; }
 .x.cornered { background: #ffd9d9; }
 
+/* newsletter popups */
+.newsletter { width: min(var(--w), 88vw); margin: 0; padding: 20px 18px 10px; border: 0; border-top: 8px solid var(--accent); }
+.newsletter h2 { font-size: 21px; line-height: 1.2; padding-right: 40px; }
+.newsletter .small-print { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-top: 8px; }
+.text-link { font: inherit; background: none; border: 0; padding: 0 4px; min-height: 44px; color: inherit; text-decoration: underline; cursor: pointer; }
+.text-link:focus-visible { outline: 2px solid #1b1b1b; }
+
 /* captcha */
 .captcha { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(360px, 94vw); padding: 0; border: 1px solid #ccc; }
 .captcha .prompt { background: #4a90e2; color: #fff; padding: 14px 16px; font-size: 15px; }

@@ -1,0 +1,73 @@
+// How a player beats each trick, one solver per trick. Each also checks the obvious shortcut does NOT work.
+import assert from 'node:assert/strict';
+
+export async function centre(page, sel) {
+  const b = await page.locator(sel).first().boundingBox();
+  return [b.x + b.width / 2, b.y + b.height / 2];
+}
+
+export async function press(page, touch, x, y) {
+  if (touch) return page.touchscreen.tap(x, y);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.up();
+}
+
+async function masterToggle(page) {
+  await page.locator('.row .btn-primary').click(); // Accept resets the banner instead of closing it
+  assert.ok(await page.locator('.toggle.master').count());
+  await page.locator('.toggle.master input').scrollIntoViewIfNeeded();
+  await page.locator('.toggle.master input').click();
+  await page.locator('.row .save').click();
+}
+
+async function rejectRuns(page, touch) {
+  const before = await centre(page, '.reject');
+  await press(page, touch, ...before);
+  await page.waitForTimeout(300);
+  assert.ok(await page.locator('.reject').count(), 'Reject was caught by a plain press');
+  assert.notDeepEqual(await centre(page, '.reject'), before, 'Reject did not run');
+  if (touch) {
+    const [x, y] = await centre(page, '.reject');
+    const cdp = await page.context().newCDPSession(page);
+    const far = { x: 30, y: 400, id: 1 }, on = { x, y, id: 2 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [far] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [far, on] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  } else {
+    await tabTo(page, '.reject');
+    await page.keyboard.press('Enter');
+  }
+}
+
+export async function tabTo(page, sel, max = 80) {
+  for (let i = 0; i < max; i++) {
+    if (await page.evaluate(s => document.activeElement?.matches(s), sel)) return;
+    await page.keyboard.press('Tab');
+  }
+  assert.fail(`Tab never reached ${sel}`);
+}
+
+// Herd the fleeing X into the top-right corner, then press it.
+async function cornerTheX(page, touch) {
+  await press(page, touch, ...await centre(page, '.x'));
+  await page.waitForTimeout(200);
+  assert.ok(await page.locator('.popup').count(), 'X was caught without cornering it');
+  for (let i = 0; i < 120 && !(await page.locator('.x.cornered').count()); i++) {
+    const [x, y] = await centre(page, '.x');
+    if (touch) await page.touchscreen.tap(x - 55, y + 55);
+    else await page.mouse.move(x - 55, y + 55);
+    await page.waitForTimeout(140);
+  }
+  assert.ok(await page.locator('.x.cornered').count(), 'X never cornered');
+  await press(page, touch, ...await centre(page, '.x'));
+}
+
+async function audioLink(page) {
+  await page.locator('.captcha .btn-primary').click();
+  await page.waitForFunction(() => document.querySelector('.err')?.textContent);
+  await page.locator('.audio-link').click();
+  await page.locator('.audio .btn-primary').click();
+}
+
+export const solvers = { master_toggle: masterToggle, reject_runs: rejectRuns, corner_the_x: cornerTheX, audio_link: audioLink };

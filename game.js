@@ -106,6 +106,9 @@ function renderPage(i) {
     }
     const trap = traps[page.traps[k++]];
     unmount = TRAP_TYPES[trap.type](layer, trap, { tunables, lists, toast, touch, done: () => setTimeout(mountNext) });
+    const el = layer.querySelector('.trap');
+    el.dataset.trap = trap.id;
+    el.dataset.trick = trap.trick;
   };
   mountNext();
   state.cleanup = () => { unmount?.(); document.body.classList.remove('blocked'); };

@@ -8,8 +8,6 @@ body {
 }
 body.no-touch-gestures { touch-action: none; }
 
-.quit { position: fixed; top: 10px; left: 10px; z-index: 1000; padding: 6px 12px; border: 1px solid #22d3ee;
-        color: #22d3ee; text-decoration: none; border-radius: 6px; background: #070b18e6; font-size: 14px; }
 
 /* ---------- fake site ---------- */
 .site-head { background: #fff; border-bottom: 3px solid #c8102e; padding: 10px 16px 10px 84px;

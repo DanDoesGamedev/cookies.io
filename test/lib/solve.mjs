@@ -200,7 +200,10 @@ export const keyboardSolvers = {
   },
   async do_opposite(page) {
     await tabTo(page, '[data-does="stop"]');
-    for (let i = 0; i < 12 && await page.locator('.loader').count(); i++) await page.keyboard.press('Enter');
+    for (let i = 0; i < 12 && await page.locator('.loader').count(); i++) {
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(60); // let the bar finish, or a spare Enter lands on the Continue link
+    }
   },
   async wiggle(page) { for (let i = 0; i < 80 && await page.locator('.loader').count(); i++) await page.keyboard.press(i % 2 ? 'ArrowLeft' : 'ArrowRight'); },
   look_away: () => {},

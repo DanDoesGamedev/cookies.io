@@ -231,5 +231,43 @@
       "ad_runaway_support",
       "chat_senior"
     ]
+  },
+  {
+    "id": "d1",
+    "title": "Your Download Will Begin In A Moment, Emotionally",
+    "byline": "exit.exe · 4 KB · 3 hours remaining · Scanned by eye",
+    "body": [
+      "You've chosen exit.exe, our most requested and least delivered file.",
+      "Not the right DOWNLOAD button? There are eleven more. Two are load-bearing."
+    ],
+    "traps": [
+      "load_reverse"
+    ]
+  },
+  {
+    "id": "d2",
+    "title": "Installing The Installer's Installer",
+    "byline": "Also installing: 6 toolbars, 1 feeling",
+    "body": [
+      "Before we can install exit.exe we need to install something that can install it.",
+      "Do not turn off your computer. Do not turn on your computer. Leave the computer out of this."
+    ],
+    "traps": [
+      "load_wiggle",
+      "ad_runaway_driver"
+    ]
+  },
+  {
+    "id": "d3",
+    "title": "Almost There (Since Tuesday)",
+    "byline": "99% of users reach 99%",
+    "body": [
+      "The final 1% is handmade in small batches.",
+      "If the bar stops, that's normal. If the bar starts, please contact us."
+    ],
+    "traps": [
+      "newsletter_toolbar",
+      "load_stall99"
+    ]
   }
 ]

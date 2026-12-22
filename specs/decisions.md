@@ -34,3 +34,6 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-22 | #6 `chat` type, trick `magic_phrase`. The phrase sits in the page's FAQ, so the chat is docked and the page behind stays sharp and scrollable (`docked` traps) | The answer has to be findable without guessing | |
 | 2026-12-22 | Pages can have `vars`: one value per name is picked from the run's seed and fills `{name}` in the text. Used for the chat phrase | Lets the daily run change the answer, so it can't be memorised | |
 | 2026-12-22 | Level 4 is "HelpHub 24/7" (support site). Its second bot no longer accepts the obvious request | Same trap, but the shortcut learned on the first bot stops working | |
+| 2026-12-22 | #7 `loader` type, one trick per mode: reverse = `do_opposite` (press Stop), stall99 = `look_away` (touch nothing for `idle_ms`), wiggle = `wiggle` (mouse, finger, or alternate arrow keys) | Each works by mouse, touch and keyboard | |
+| 2026-12-22 | The small print always carries the clue; after `fake_load_ms` x 3 the bar spells the trick out | #7: never longer than that without a hint | |
+| 2026-12-22 | Level 5 is "SafeDownloadz" (download site), the last level for now | Loaders are the most physical traps, so they close the game | |

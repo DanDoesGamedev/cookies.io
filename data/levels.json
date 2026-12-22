@@ -136,5 +136,39 @@
       "h2",
       "h3"
     ]
+  },
+  {
+    "id": "download",
+    "name": "SafeDownloadz",
+    "icon": "💾",
+    "blurb": "100% virus. Free!",
+    "nav": [
+      "Download",
+      "Download",
+      "DOWNLOAD",
+      "Ad (download)"
+    ],
+    "theme": {
+      "paper": "#e2e4de",
+      "ink": "#1c1f18",
+      "muted": "#51564a",
+      "head": "#1c1f18",
+      "head_ink": "#c9cfbd",
+      "accent": "#b9f227",
+      "link": "#3b6100",
+      "cta": "#3b6100",
+      "cta_ink": "#ffffff",
+      "brand_font": "700 23px/1 'Courier New', Courier, monospace",
+      "title_font": "700 clamp(23px, 5.8vw, 34px)/1.2 'Courier New', Courier, monospace"
+    },
+    "exit": {
+      "title": "Download complete: exit.exe",
+      "body": "You have downloaded the way out. It wants to restart your computer."
+    },
+    "pages": [
+      "d1",
+      "d2",
+      "d3"
+    ]
   }
 ]

@@ -1,6 +1,6 @@
 # Cookies — Design
 
-> **One line:** A fake website that won't let you leave. Cookie banners, popups and "are you sure?" loops are the puzzles. Find the real exit.
+> **One line:** Fake websites that won't let you leave. Cookie banners, popups and "are you sure?" loops are the puzzles. Find the real exit.
 
 | Status | Size | Players | Stack | Based on |
 |---|---|---|---|---|
@@ -70,13 +70,35 @@ flowchart LR
   "params": { "flee_px": 120, "toggles": 40 } }
 ```
 
+| `data/hints.json` | hints for a trick | `hints[3]`, `touch[3]` (optional) |
+| `data/lists.json` | a list of jokes | partners, ads, loading lines... |
+| `data/sounds.json` | a sound | `wave`, `vol`, `notes[]` |
+| `data/help.json` | teaching copy | `intro`, `howto` |
+| `data/balance.json` | sim players and limits | `players`, `targets` |
+
+### Trap types and tricks
+
+| `type` | Tricks |
+|---|---|
+| `banner` | `reject_runs`, `master_toggle` |
+| `popup` | `corner_the_x` |
+| `captcha` | `audio_link` |
+| `newsletter` | `real_unsubscribe` |
+| `form` | `grey_link` |
+| `chat` | `magic_phrase` |
+| `loader` | `do_opposite`, `look_away`, `wiggle` |
+
 ### Tunables (`data/tunables.json`)
 
-| Key | Meaning | Start |
-|---|---|---|
-| `flee_distance_px` | how far the Reject button runs | 120 |
-| `popup_multiply` | popups spawned per close | 2 |
-| `fake_load_ms` | fake loading bar duration | 4000 |
+The file is the source of truth. The ones that shape difficulty:
+
+| Key | Meaning |
+|---|---|
+| `flee_distance_px` / `flee_step_px` | when a runaway button reacts, and how far it runs |
+| `popup_multiply` / `popup_cap` | popups spawned per close, and the most on screen |
+| `fake_load_ms` | loading bar pace (hints show after three times this) |
+| `load_push` / `load_drain` | reverse bar: gain per press, loss over time |
+| `hint_nudge_ms` | when the hint button starts to wobble |
 
 ## 4. Screens
 
@@ -103,12 +125,13 @@ Fake brands must be **invented**. No real companies.
 |---|---|
 | MVP | Done |
 | Trap: 'Reject' moves | Done |
-| Trap: newsletter popup that multiplies | Pending |
-| Trap: unsubscribe maze | Pending |
-| Fake chatbot level | Pending |
-| Fake loading bars that lie | Pending |
-| Speedrun timer, daily seed, share | Not planned |
-| Accessibility pass | Not planned |
+| Trap: newsletter popup that multiplies | Done |
+| Trap: unsubscribe maze | Done |
+| Fake chatbot level | Done |
+| Fake loading bars that lie | Done |
+| Speedrun timer, daily seed, share | Done |
+| Accessibility pass | Done |
+| Levels, level select, tutorial, balance sim, sound, settings | Done (1.1) |
 
 ## 7. Inspiration
 

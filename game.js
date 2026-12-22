@@ -29,6 +29,7 @@ applySettings();
 addEventListener('click', e => { if (e.target.closest?.('button, a')) sfx('click'); }, { capture: true });
 
 const app = document.getElementById('app');
+const gameUrl = document.querySelector('meta[property="og:url"]').content; // the same link wherever it's played, itch included
 const toastEl = document.getElementById('toast');
 const touch = matchMedia('(pointer: coarse)').matches;
 
@@ -231,7 +232,7 @@ function renderExit() {
   save('progress', progress);
 
   const time = fmt(ms);
-  const line = `Cookies ${run.date || level.name} · ${time} · ${run.pages.map(p => (run.hinted.has(p.page.id) ? '💡' : '🍪')).join('')} ${location.origin}${location.pathname}`;
+  const line = `Cookies ${run.date || level.name} · ${time} · ${run.pages.map(p => (run.hinted.has(p.page.id) ? '💡' : '🍪')).join('')} ${gameUrl}`;
   const copy = h('button', { class: 'btn btn-quiet copy', text: 'Copy your time' });
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(line); }

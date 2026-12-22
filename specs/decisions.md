@@ -52,3 +52,6 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-22 | Sound is synthesised from `data/sounds.json` (13 effects, no files). No music | Free, instant, tunable as data; matches the hub's "synth first" recommendation (DDGD.io #14) | |
 | 2026-12-22 | Settings: sound, text size, motion, plus reset progress. Same list in the pause menu and on the level select | Text size works through one CSS variable, so layouts don't zoom and the runaway geometry stays right | |
 | 2026-12-22 | Page "photos" are emoji scenes from `photo` in `data/pages.json`; fake ads come from `lists.ads` | Art as data, no image files | |
+| 2026-12-22 | Version 1.1: levels, daily run, tutorial, sound, settings, keyboard play | Dan asked for +0.1 | 1.0 |
+| 2026-12-22 | itch.io build (`npm run build:itch`) copies in the hub's menu and version scripts, and points Quit at the hub in a new tab. Shared links always go to the GitHub Pages version | itch serves the game in a frame without the hub's root files | |
+| 2026-12-22 | Hub `shots`: dismiss the intro card, point at Reject, then Tab, Tab, Enter into the 40-toggle banner | The intro card is new, and focus now starts inside the trap | Steps from 2026-12-05 |

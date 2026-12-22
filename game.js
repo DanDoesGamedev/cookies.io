@@ -140,3 +140,11 @@ function renderExit() {
 }
 
 route();
+
+let pausedAt = 0;
+window.DDGDMenu?.setup({
+  playing: () => true,
+  title: { text: 'Cookies', blurb: 'A news site really wants you to accept its cookies. Get out without giving in.' },
+  onPause: () => { pausedAt = performance.now(); },
+  onResume: () => { const now = performance.now(); if (state.start) state.start = Math.min(now, state.start + now - pausedAt); },
+});

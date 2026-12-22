@@ -21,5 +21,6 @@
   "wiggle_px": 5000,
   "wiggle_key_px": 240,
   "wiggle_decay": 0.2,
-  "load_status_ms": 1400
+  "load_status_ms": 1400,
+  "hint_nudge_ms": 20000
 }

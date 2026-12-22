@@ -10,7 +10,7 @@ function thumb(level) {
     h('span', { class: 'thumb-banner' }, h('i', { style: { background: t.cta } }), h('i')));
 }
 
-export function renderHome(app, { levels, isOpen, progress, fmt, play, daily, today, playDaily }) {
+export function renderHome(app, { levels, isOpen, progress, fmt, play, daily, today, playDaily, howTo }) {
   const tiles = levels.map((level, i) => {
     const open = isOpen(i);
     const note = !open ? `Blocked until you escape ${levels[i - 1].name}` : progress.beaten[level.id] ? `Escaped${progress.best[level.id] ? ` in ${fmt(progress.best[level.id])}` : ''}` : 'Not escaped yet';
@@ -35,5 +35,7 @@ export function renderHome(app, { levels, isOpen, progress, fmt, play, daily, to
           h('span', { class: 'tile-state', text: progress.daily.date === today ? `Escaped in ${fmt(progress.daily.ms)}` : 'Not escaped yet' }))),
       h('h2', { text: 'Sites that miss you' }),
       h('ol', { class: 'tiles' }, tiles),
-      h('div', { class: 'newtab-foot' }, h('a', { class: 'ddgd-quit', href: '/', text: 'Quit game' })))));
+      h('div', { class: 'newtab-foot' },
+        h('button', { class: 'foot-btn how', text: 'How to play', onclick: howTo }),
+        h('a', { class: 'ddgd-quit', href: '/', text: 'Quit game' })))));
 }

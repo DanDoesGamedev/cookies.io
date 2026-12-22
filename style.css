@@ -10,7 +10,7 @@ body.no-touch-gestures { touch-action: none; }
 
 
 /* ---------- fake site ---------- */
-.site-head { background: var(--head); border-bottom: 3px solid var(--link); padding: 10px 16px 10px 84px;
+.site-head { background: var(--head); border-bottom: 3px solid var(--link); padding: 10px 112px 10px 84px;
              display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .brand { font: var(--brand-font); letter-spacing: -0.5px; color: var(--accent); }
 .nav { display: flex; gap: 14px; font-size: 13px; color: var(--head-ink); text-transform: uppercase; letter-spacing: 0.4px; flex-wrap: wrap; }
@@ -120,6 +120,27 @@ body.no-touch-gestures { touch-action: none; }
 @media (min-width: 760px) { .docked .article { margin-right: 402px; max-width: min(680px, calc(100vw - 402px)); padding-bottom: 60px; } }
 @media (max-width: 480px) { body.docked { --ddgd-version-bottom: calc(52vh + 4px); } .chat { left: 0; right: 0; bottom: 0; width: 100%; height: 52vh; } }
 
+/* intro and hints */
+.intro { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(430px, 94vw); padding: 24px 22px 16px; }
+.intro h2 { font-size: 24px; line-height: 1.2; margin-bottom: 10px; }
+.trap.intro p { font-size: 16px; }
+.intro .row { margin: 16px 0 14px; }
+.hint-btn { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); z-index: 1500; min-width: 88px; height: 44px; padding: 0 12px;
+            font: 700 14px/1 system-ui, sans-serif; background: #fff7cf; color: #1b1b1b; border: 2px solid #1b1b1b; cursor: pointer; }
+.hint-btn:focus-visible { outline: 3px solid #1b1b1b; outline-offset: 2px; box-shadow: 0 0 0 7px #fff; }
+.hint-btn.nudge { background: #ffd60a; animation: nudge 1.2s 4; }
+@keyframes nudge { 50% { translate: 0 5px; } }
+.hint-panel { position: fixed; top: calc(60px + env(safe-area-inset-top, 0px)); right: 10px; z-index: 1500; width: min(320px, calc(100vw - 20px)); padding: 12px 14px 2px; background: #fff7cf; color: #1b1b1b; border: 2px solid #1b1b1b; font-size: 15px; }
+.hint-panel p { margin: 0; }
+.hint-foot { display: flex; justify-content: space-between; font-size: 14px; }
+.howto { width: min(520px, 94vw); max-height: 88vh; overflow-y: auto; padding: 22px; border: 2px solid #1f2426; color: #1f2426; }
+.howto::backdrop { background: rgba(31, 36, 38, 0.6); }
+.howto h2 { margin: 0 0 12px; font-size: 24px; }
+.howto .btn { background: #1f2426; color: #fff; }
+.howto dl { margin: 0 0 16px; }
+.howto dt { font-weight: 700; margin-top: 12px; }
+.howto dd { margin: 2px 0 0; font-size: 15px; }
+
 /* captcha */
 .captcha { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(360px, 94vw); padding: 0; border: 1px solid #ccc; }
 .captcha .prompt { background: #2f6fbd; color: #fff; padding: 14px 16px; font-size: 15px; }
@@ -172,7 +193,10 @@ body.no-touch-gestures { touch-action: none; }
 .thumb-banner { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; padding: 8px; display: flex; gap: 6px; box-shadow: 0 -2px 8px rgba(0,0,0,0.15); }
 .thumb-banner i { height: 14px; flex: 3; background: #ddd; }
 .thumb-banner i + i { flex: 1; }
-.newtab-foot { margin-top: 34px; }
+.newtab-foot { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px; }
+.newtab-foot .ddgd-quit { margin: 0; }
+.foot-btn { min-height: 44px; padding: 0 20px; font: 600 15px/18px system-ui, sans-serif; background: #1f2426; color: #fff; border: 0; cursor: pointer; }
+.foot-btn:focus-visible, .newtab .ddgd-quit:focus-visible { outline: 3px solid #1f2426; outline-offset: 3px; }
 
 /* toast */
 #toast { position: fixed; left: 50%; top: 56px; transform: translateX(-50%); z-index: 2000; background: #1b1b1b; color: #fff; border: 1px solid #8c8c8c;

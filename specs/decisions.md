@@ -44,3 +44,6 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-22 | While a trap is up the page behind is `inert` (not for docked traps), and focus moves into the trap | Tab and screen readers get the same view as everyone else | |
 | 2026-12-22 | "Small print" is grey but passes contrast (4.5:1) and is 12px. `AXE=<axe.min.js> npm run play` checks every screen against WCAG A/AA | Disguised by size and wording, never by being unreadable | |
 | 2026-12-22 | With `prefers-reduced-motion`, runaway buttons teleport instead of sliding | #9 | |
+| 2026-12-22 | Tutorial: one intro card before the first trap ever (the timer waits for it), a 💡 hint button beside every trap (three hints: nudge, clue, answer), and How to play on the level select | First-timers land straight in level 1, so teaching has to happen there | |
+| 2026-12-22 | Hints are written per trick in `data/hints.json`, not per trap, with a touch version where the trick differs | A new trap row gets hints for free | |
+| 2026-12-22 | A hint costs no time; that page shows 💡 instead of 🍪 in the share line. The button wobbles after `hint_nudge_ms` | Being stuck isn't fun; a small mark is enough | |

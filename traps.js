@@ -205,7 +205,7 @@ function rejectRuns(btn, c, ctx) {
   };
 
   const fleer = makeFleer(btn, {
-    getBounds: () => ({ left: 0, top: 0, right: innerWidth, bottom: innerHeight }),
+    getBounds: () => ({ left: 0, top: 60, right: innerWidth, bottom: innerHeight }),
     tunables: ctx.tunables,
     rng: ctx.rng,
     cornerable: false,

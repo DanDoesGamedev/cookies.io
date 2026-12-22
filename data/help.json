@@ -1,0 +1,25 @@
+{
+  "intro": {
+    "title": "This website doesn't want you to leave",
+    "body": [
+      "Every popup has one real way out, and the clue is always on screen.",
+      "Read the small print. Try the thing it doesn't want you to try."
+    ],
+    "small_print": "Properly stuck? The 💡 button has hints. Nobody will know. (We'll know.)",
+    "button": "Let me out"
+  },
+  "howto": {
+    "title": "How to play",
+    "rows": [
+      { "icon": "🚪", "title": "Get out", "body": "Each site is a few pages. Clear what's blocking the page, then follow the link at the bottom." },
+      { "icon": "🔍", "title": "Read the small print", "body": "Every trap has one trick that beats it. It's visible, just disguised." },
+      { "icon": "💡", "title": "Take a hint", "body": "Three per trap, from a nudge to the full answer. Pages you needed help on show 💡 in your share line." },
+      { "icon": "⏱️", "title": "Beat the clock", "body": "You can't lose, only take longer. Your best time is saved on this device." }
+    ],
+    "button": "Got it"
+  },
+  "hint_button": "💡 Hint",
+  "hint_nudge": "💡 Stuck?",
+  "hint_more": "Tell me more",
+  "hint_close": "Got it"
+}

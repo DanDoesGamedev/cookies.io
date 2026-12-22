@@ -48,7 +48,7 @@ async function playLevel(page, tag, level) {
 
 async function open(browser, base, tag, beaten) {
   const context = await browser.newContext({ ...DEVICES[tag], permissions: ['clipboard-read', 'clipboard-write'] });
-  if (beaten) await context.addInitScript(b => localStorage.getItem('cookies.v1.progress') || localStorage.setItem('cookies.v1.progress', JSON.stringify({ beaten: b })), beaten);
+  if (beaten) await context.addInitScript(b => localStorage.getItem('cookies.v1.progress') || localStorage.setItem('cookies.v1.progress', JSON.stringify({ beaten: b, introSeen: true })), beaten);
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
   const errors = [];
@@ -61,16 +61,29 @@ async function open(browser, base, tag, beaten) {
 // First visit: no level select, straight into level 1, no skipping ahead. Beating it unlocks the level select for good.
 async function firstVisit(browser, base, tag) {
   const { page, finish } = await open(browser, `${base}#exit`, tag);
-  await page.waitForSelector('.trap-layer', { state: 'attached' });
+  await page.waitForSelector('.intro');
+  await look(page, `${tag}-intro`);
+  if (tag === 'keyboard') { await tabTo(page, '.intro .btn'); await page.keyboard.press('Enter'); }
+  else await page.locator('.intro .btn').click();
+  await page.waitForSelector('.trap-layer[data-trap]', { state: 'attached' });
+  // Hints: three, one at a time, and using them marks the page in the share line.
+  await page.locator('.hint-btn').click();
+  for (let i = 0; i < 2; i++) await page.locator('.hint-foot button').first().click();
+  await look(page, `${tag}-hint`);
+  assert.match(await page.innerText('.hint-panel p'), /^3\/3: /);
+  await page.locator('.hint-foot button').last().click();
   assert.equal(await page.evaluate(() => location.hash), `#${levels[0].pages[0]}`, 'skipping to #exit should bounce to the first page');
   await playLevel(page, tag, levels[0].id);
   await page.locator('.copy').click();
-  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^Cookies BestNews™ · \d+:\d\d · 🍪{5} http/u);
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^Cookies BestNews™ · \d+:\d\d · 💡🍪{4} http/u);
   await page.locator('.to-home').click();
   await page.reload();
   await page.waitForSelector('.newtab');
   await look(page, `${tag}-select`);
   assert.ok(await page.locator('.ddgd-quit').isVisible(), 'title screen needs a Quit link');
+  await page.locator('.how').click();
+  await look(page, `${tag}-howto`);
+  await page.locator('.howto .btn').click();
   for (const [i, level] of levels.entries()) assert.equal(await page.locator(`[data-level="${level.id}"]`).isEnabled(), i <= 1, `${level.id}: wrong lock state`);
   await finish();
 }

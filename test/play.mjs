@@ -121,7 +121,8 @@ async function dailyRun(browser, base, tag) {
 
 // HUB_DIR: folder with the hub's ddgd-menu.js and ddgd-version.js, to test with the real pause menu.
 const hub = process.env.HUB_DIR;
-const server = await serve(undefined, hub ? { '/ddgd-menu.js': `${hub}/ddgd-menu.js`, '/ddgd-version.js': `${hub}/ddgd-version.js` } : {});
+// GAME_DIR: play a built copy (e.g. dist/itch) instead of the repo.
+const server = await serve(process.env.GAME_DIR, hub ? { '/ddgd-menu.js': `${hub}/ddgd-menu.js`, '/ddgd-version.js': `${hub}/ddgd-version.js` } : {});
 const browser = await chromium.launch();
 try {
   const jobs = Object.keys(DEVICES).flatMap(tag => [

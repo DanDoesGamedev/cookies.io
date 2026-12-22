@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node scripts/validate-manifest.mjs && node --test test/unit/*.test.mjs",
     "play": "node test/play.mjs",
-    "sim": "node test/sim/sim.mjs"
+    "sim": "node test/sim/sim.mjs",
+    "build:itch": "node scripts/build-itch.mjs"
   }
 }

@@ -1,0 +1,62 @@
+{
+  "players": {
+    "newcomer": {
+      "knows": false,
+      "wpm": 190,
+      "act_ms": 950,
+      "think_ms": 2600,
+      "insight": 0.11,
+      "patience_ms": 24000,
+      "misread": 0.22,
+      "pointer_px_s": 700,
+      "aim_px": 26,
+      "tap_ms": 420,
+      "type_ms": 300,
+      "wiggle_px_s": 1100
+    },
+    "regular": {
+      "knows": false,
+      "wpm": 240,
+      "act_ms": 650,
+      "think_ms": 1700,
+      "insight": 0.2,
+      "patience_ms": 40000,
+      "misread": 0.1,
+      "pointer_px_s": 1000,
+      "aim_px": 16,
+      "tap_ms": 300,
+      "type_ms": 200,
+      "wiggle_px_s": 1800
+    },
+    "speedrunner": {
+      "knows": true,
+      "wpm": 0,
+      "act_ms": 260,
+      "think_ms": 0,
+      "insight": 1,
+      "patience_ms": 0,
+      "misread": 0,
+      "pointer_px_s": 1700,
+      "aim_px": 8,
+      "tap_ms": 170,
+      "type_ms": 90,
+      "wiggle_px_s": 3200
+    }
+  },
+  "targets": {
+    "trap_p90_s": 120,
+    "level_first_time_s": [
+      45,
+      300
+    ],
+    "level_speedrun_s": [
+      5,
+      75
+    ],
+    "phone_vs_desktop": 1.6,
+    "daily_spread": 0.45,
+    "hint_use_max": 0.6,
+    "curve_dip_max": 0.15,
+    "slow_hands_s": 40
+  }
+}

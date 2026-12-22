@@ -36,39 +36,55 @@ async function playLevel(page, tag, level) {
   assert.match(await page.innerText('.exit .time'), /\d+:\d\d/);
 }
 
-async function run(browser, base, tag) {
-  const page = await (await browser.newContext(DEVICES[tag])).newPage();
+async function open(browser, base, tag, beaten) {
+  const context = await browser.newContext({ ...DEVICES[tag], permissions: ['clipboard-read', 'clipboard-write'] });
+  if (beaten) await context.addInitScript(b => localStorage.getItem('cookies.v1.progress') || localStorage.setItem('cookies.v1.progress', JSON.stringify({ beaten: b })), beaten);
+  const page = await context.newPage();
   page.setDefaultTimeout(8000);
   const errors = [];
   page.on('console', m => m.type() === 'error' && !/404/.test(m.text()) && errors.push(m.text()));
   page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(base);
+  return { page, finish: async () => { assert.deepEqual(errors, [], `${tag} console errors`); await context.close(); } };
+}
 
-  // First visit: no level select, straight into level 1, and no skipping ahead.
-  await page.goto(`${base}#exit`);
+// First visit: no level select, straight into level 1, no skipping ahead. Beating it unlocks the level select for good.
+async function firstVisit(browser, base, tag) {
+  const { page, finish } = await open(browser, `${base}#exit`, tag);
   await page.waitForSelector('.trap-layer', { state: 'attached' });
   assert.equal(await page.evaluate(() => location.hash), `#${levels[0].pages[0]}`, 'skipping to #exit should bounce to the first page');
   await playLevel(page, tag, levels[0].id);
-
-  // Beating level 1 unlocks the level select, and it greets you on every load from now on.
+  await page.locator('.copy').click();
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^Cookies BestNews™ · \d+:\d\d · 🍪{5} http/u);
   await page.locator('.to-home').click();
-  await page.goto(`${base}#exit`);
   await page.reload();
   await page.waitForSelector('.newtab');
   await look(page, `${tag}-select`);
   assert.ok(await page.locator('.ddgd-quit').isVisible(), 'title screen needs a Quit link');
+  for (const [i, level] of levels.entries()) assert.equal(await page.locator(`[data-level="${level.id}"]`).isEnabled(), i <= 1, `${level.id}: wrong lock state`);
+  await finish();
+}
 
-  for (const [i, level] of levels.entries()) {
-    const tile = page.locator(`[data-level="${level.id}"]`);
-    assert.ok(await tile.isEnabled(), `${level.id} should be open`);
-    if (levels[i + 2]) assert.ok(await page.locator(`[data-level="${levels[i + 2].id}"]`).isDisabled(), 'levels must unlock in order');
-    if (i === 0) continue; // already beaten above
-    await tile.click();
-    await page.waitForSelector('.trap-layer', { state: 'attached' });
-    await playLevel(page, tag, level.id);
-    await page.locator('.to-home').click();
-  }
-  assert.deepEqual(errors, [], `${tag} console errors`);
-  console.log(`${tag}: all ${levels.length} level(s) OK`);
+async function laterLevel(browser, base, tag, i) {
+  const { page, finish } = await open(browser, base, tag, Object.fromEntries(levels.slice(0, i).map(l => [l.id, true])));
+  await page.locator(`[data-level="${levels[i].id}"]`).click();
+  await page.waitForSelector('.trap-layer', { state: 'attached' });
+  await playLevel(page, tag, levels[i].id);
+  await page.locator('.to-home').click();
+  assert.match(await page.locator(`[data-level="${levels[i].id}"] .tile-state`).innerText(), /Escaped in/);
+  if (levels[i + 1]) assert.ok(await page.locator(`[data-level="${levels[i + 1].id}"]`).isEnabled(), 'beating a level opens the next');
+  await finish();
+}
+
+async function dailyRun(browser, base, tag) {
+  const { page, finish } = await open(browser, base, tag, { [levels[0].id]: true });
+  await page.locator('.daily').click();
+  await page.waitForSelector('.trap-layer', { state: 'attached' });
+  await playLevel(page, tag, 'daily');
+  assert.match(await page.innerText('.share-line'), /^Cookies \d{4}-\d\d-\d\d · \d+:\d\d · 🍪{5} http/u);
+  await page.locator('.to-home').click();
+  assert.match(await page.innerText('.daily .tile-state'), /Escaped in/);
+  await finish();
 }
 
 // HUB_DIR: folder with the hub's ddgd-menu.js and ddgd-version.js, to test with the real pause menu.
@@ -76,7 +92,20 @@ const hub = process.env.HUB_DIR;
 const server = await serve(undefined, hub ? { '/ddgd-menu.js': `${hub}/ddgd-menu.js`, '/ddgd-version.js': `${hub}/ddgd-version.js` } : {});
 const browser = await chromium.launch();
 try {
-  await Promise.all(Object.keys(DEVICES).map(tag => run(browser, server.url, tag)));
+  const jobs = Object.keys(DEVICES).flatMap(tag => [
+    [`${tag} first visit`, () => firstVisit(browser, server.url, tag)],
+    ...levels.slice(1).map((l, i) => [`${tag} ${l.id}`, () => laterLevel(browser, server.url, tag, i + 1)]),
+    [`${tag} daily`, () => dailyRun(browser, server.url, tag)],
+  ]);
+  const results = [];
+  const worker = async () => {
+    for (let job; (job = jobs.shift());) {
+      const [name, fn] = job;
+      await fn().then(() => results.push(`ok    ${name}`), e => { process.exitCode = 1; results.push(`FAIL  ${name}: ${e.stack}`); });
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+  console.log(results.sort().join('\n'));
 } finally {
   await browser.close();
   server.close();

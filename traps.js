@@ -4,6 +4,7 @@
 
 import { h, isKeyboardClick, shake } from './dom.js';
 import { makeFleer } from './flee.js';
+import { newsletter } from './traps/newsletter.js';
 
 const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 const pick = (copy, key, touch) => (touch && copy[`${key}_touch`]) || copy[key];
@@ -221,5 +222,5 @@ function rejectRuns(btn, c, ctx) {
   };
 }
 
-export const TRAP_TYPES = { banner, popup, captcha };
-export const TRICKS = { banner: ['master_toggle', 'reject_runs'], popup: ['corner_the_x'], captcha: ['audio_link'] };
+export const TRAP_TYPES = { banner, popup, captcha, newsletter };
+export const TRICKS = { banner: ['master_toggle', 'reject_runs'], popup: ['corner_the_x'], captcha: ['audio_link'], newsletter: ['real_unsubscribe'] };

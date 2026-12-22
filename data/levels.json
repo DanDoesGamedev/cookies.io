@@ -33,5 +33,38 @@
       "p4",
       "p5"
     ]
+  },
+  {
+    "id": "shop",
+    "name": "Bargain Burrow",
+    "icon": "🛒",
+    "blurb": "Everything must go. Except you.",
+    "nav": [
+      "Deals",
+      "Bigger deals",
+      "Regret",
+      "Returns (closed)"
+    ],
+    "theme": {
+      "paper": "#ffffff",
+      "ink": "#1a1a1a",
+      "muted": "#5a5a5a",
+      "head": "#ffd60a",
+      "head_ink": "#3d3300",
+      "accent": "#b0125b",
+      "cta": "#b0125b",
+      "cta_ink": "#ffffff",
+      "brand_font": "900 26px/1 Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif",
+      "title_font": "900 clamp(28px, 7vw, 44px)/1.05 Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif"
+    },
+    "exit": {
+      "title": "Your basket has been saved forever!",
+      "body": "You bought nothing. We've emailed you a receipt for it."
+    },
+    "pages": [
+      "s1",
+      "s2",
+      "s3"
+    ]
   }
 ]

@@ -70,4 +70,20 @@ async function audioLink(page) {
   await page.locator('.audio .btn-primary').click();
 }
 
-export const solvers = { master_toggle: masterToggle, reject_runs: rejectRuns, corner_the_x: cornerTheX, audio_link: audioLink };
+// Close popups until the honest link shows up, then use it.
+async function realUnsubscribe(page) {
+  const count = () => page.locator('.newsletter').count();
+  assert.equal(await count(), 1);
+  const link = page.locator('.newsletter .text-link', { hasText: /^Unsubscribe$/ });
+  for (let i = 0; i < 10 && !(await link.count()); i++) {
+    const before = await count();
+    await page.locator('.newsletter .x').last().click();
+    assert.ok(await count() >= before, 'closing a popup must not thin them out');
+  }
+  await page.midTrap?.('spread');
+  await link.evaluate(el => el.focus()); // raises its popup above the pile, as Tab would
+  await link.click();
+}
+
+export const solvers = { master_toggle: masterToggle, reject_runs: rejectRuns, corner_the_x: cornerTheX, audio_link: audioLink,
+  real_unsubscribe: realUnsubscribe };

@@ -38,3 +38,11 @@ test('a hint always shows within fake_load_ms x 3', () => {
     assert.ok(b.hint, mode);
   }
 });
+
+test('slow hands can still finish: one press a second, gentle wiggling, two key swaps a second', () => {
+  const { slow_hands_s } = data('balance').targets;
+  const each = { press: (b, t) => t % 1000 === 0 && b.press('stop'), wiggle: b => b.move(500 * 0.05), keys: (b, t) => t % 500 === 0 && b.move(T.wiggle_key_px) };
+  assert.ok(run('reverse', slow_hands_s * 1000, each.press).done, 'reverse');
+  assert.ok(run('wiggle', slow_hands_s * 1000, each.wiggle).done, 'wiggle (pointer)');
+  assert.ok(run('wiggle', slow_hands_s * 1000, each.keys).done, 'wiggle (keys)');
+});

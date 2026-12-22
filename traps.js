@@ -4,6 +4,7 @@
 
 import { h, isKeyboardClick, shake, template } from './dom.js';
 import { makeFleer } from './flee.js';
+import { makeToggles } from './core/toggles.js';
 import { newsletter } from './traps/newsletter.js';
 import { form } from './traps/form.js';
 import { chat } from './traps/chat.js';
@@ -42,40 +43,26 @@ function banner(root, trap, ctx) {
   );
   root.append(el);
 
-  const allOff = () => toggles.every(t => !t.input.checked);
-  const sync = () => { if (save) save.disabled = !allOff(); };
-
-  // Every Nth switch the player turns off, a random partner switches itself back on.
-  let offCount = 0;
-  for (const t of toggles) {
-    t.input.addEventListener('change', () => {
-      if (t.input.checked) { sync(); return; }
-      offCount++;
-      if (offCount % ctx.tunables.toggle_relapse_every === 0) {
-        const others = toggles.filter(o => o !== t && !o.input.checked);
-        if (others.length) {
-          const back = ctx.rng.pick(others);
-          back.input.checked = true;
-          ctx.toast(template(c.relapse_toast, { name: back.name }));
-        }
-      }
-      sync();
-    });
-  }
-  master.addEventListener('change', () => {
-    for (const t of toggles) t.input.checked = master.checked;
+  const wall = makeToggles(toggles.length, ctx.tunables.toggle_relapse_every, ctx.rng);
+  const sync = () => {
+    toggles.forEach((t, i) => { t.input.checked = wall.on[i]; });
+    if (save) save.disabled = !wall.allOff();
+  };
+  toggles.forEach((t, i) => t.input.addEventListener('change', () => {
+    const back = wall.set(i, t.input.checked);
+    if (back >= 0) ctx.toast(template(c.relapse_toast, { name: toggles[back].name }));
     sync();
-  });
+  }));
+  master.addEventListener('change', () => { wall.all(master.checked); sync(); });
 
   accept.addEventListener('click', () => {
     ctx.toast(c.accept_toast);
-    for (const t of toggles) t.input.checked = true;
+    wall.all(true);
     master.checked = true;
-    offCount = 0;
     sync();
     shake(el);
   });
-  save?.addEventListener('click', () => { if (allOff()) ctx.done(); });
+  save?.addEventListener('click', () => { if (wall.allOff()) ctx.done(); });
 
   if (trap.trick === 'reject_runs') cleanups.push(rejectRuns(reject, c, ctx));
 

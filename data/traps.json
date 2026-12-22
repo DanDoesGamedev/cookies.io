@@ -180,7 +180,7 @@
     },
     "params": {
       "width": 340,
-      "link_after": 1
+      "link_after": 2
     }
   },
   {
@@ -231,7 +231,7 @@
     },
     "params": {
       "width": 320,
-      "link_after": 3
+      "link_after": 4
     }
   },
   {
@@ -514,7 +514,7 @@
     },
     "params": {
       "width": 340,
-      "link_after": 2
+      "link_after": 3
     }
   },
   {
@@ -1006,7 +1006,44 @@
     },
     "params": {
       "width": 330,
-      "link_after": 2
+      "link_after": 3
+    }
+  },
+  {
+    "id": "captcha_basket",
+    "type": "captcha",
+    "trick": "audio_link",
+    "copy": {
+      "title": "Prove your basket is empty",
+      "verify": "Verify",
+      "fail": "Your basket disagrees. Try again.",
+      "audio_link": "🔊 Swear on it instead",
+      "audio_body": "Place one hand on the nearest receipt and say “I bought nothing”.",
+      "audio_button": "I have sworn",
+      "pass_toast": "Oath accepted. Nothing will be delivered in 3 to 5 days."
+    },
+    "params": {
+      "tiles": [
+        "🛒",
+        "🧺",
+        "🪑",
+        "🧾",
+        "🏷️",
+        "🧻",
+        "🪴",
+        "🧴",
+        "🛍️",
+        "🕯️",
+        "📦",
+        "🧽"
+      ],
+      "prompts": [
+        "Select all items you didn't buy",
+        "Select all items that didn't buy you",
+        "Select the item that is looking at you",
+        "Select everything, then regret it",
+        "Select the chair (sold separately)"
+      ]
     }
   }
 ]

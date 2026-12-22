@@ -100,6 +100,7 @@
       "Delivery is free on orders over your budget."
     ],
     "traps": [
+      "captcha_basket",
       "newsletter_flash"
     ]
   },

@@ -139,5 +139,97 @@
       "newsletter_binge",
       "unsub_maze_double"
     ]
+  },
+  {
+    "id": "h1",
+    "title": "How Can We Help You Stay?",
+    "byline": "Average wait: yes · You are caller number √2",
+    "body": [
+      "Welcome to HelpHub, the help centre for our other help centre.",
+      "Before we can ignore your question, we need to know that you're a person."
+    ],
+    "traps": [
+      "captcha_support"
+    ]
+  },
+  {
+    "id": "h2",
+    "title": "Frequently Avoided Questions",
+    "byline": "Last updated by the bot · Last read by nobody",
+    "vars": {
+      "phrase": [
+        "speak to a human",
+        "is anyone real there",
+        "put me through to Dave",
+        "I demand a person"
+      ]
+    },
+    "body": [
+      "Our assistant Chippy can help with everything, except the things people ask for."
+    ],
+    "faq": [
+      {
+        "q": "How do I leave this website?",
+        "a": "Great question! It has been forwarded to the bin."
+      },
+      {
+        "q": "Is Chippy a real person?",
+        "a": "Chippy is 100% real and 0% person."
+      },
+      {
+        "q": "Can I talk to someone who isn't Chippy?",
+        "a": "By law we have to tell you this: type “{phrase}” to Chippy and you'll be put through to Dave."
+      },
+      {
+        "q": "Why is this FAQ so long?",
+        "a": "To make the useful bit harder to spot."
+      }
+    ],
+    "traps": [
+      "chat_chippy"
+    ]
+  },
+  {
+    "id": "h3",
+    "title": "Complaints About Our Complaints Department",
+    "byline": "Department closed for complaints · Reopens when quieter",
+    "vars": {
+      "phrase": [
+        "my hovercraft is on fire",
+        "the lasagne has started talking",
+        "release the geese",
+        "I have found your other shoe"
+      ]
+    },
+    "body": [
+      "Chippy has been promoted after excellent feedback from Chippy. Your new contact is Senior Chippy.",
+      "Since the last incident, asking for a human no longer works."
+    ],
+    "faq": [
+      {
+        "q": "What counts as an emergency?",
+        "a": "Fire, flood, and running out of cookies."
+      },
+      {
+        "q": "What are your opening hours?",
+        "a": "We are open during the hours that we are open. Bring a coat."
+      },
+      {
+        "q": "Who feeds Senior Chippy?",
+        "a": "Nobody. That's the arrangement."
+      },
+      {
+        "q": "Staff only: internal override codes",
+        "a": "Do NOT let customers find out that typing “{phrase}” ends any chat at once. Remember to delete this answer."
+      },
+      {
+        "q": "Where can I leave a review?",
+        "a": "You can't leave, but you can review."
+      }
+    ],
+    "traps": [
+      "ad_runaway_support",
+      "chat_senior"
+    ]
   }
 ]

@@ -1,5 +1,5 @@
 // Cookies: engine. Levels, pages and traps are data (data/*.json); trap behaviour lives in traps.js.
-import { h } from './dom.js';
+import { h, template } from './dom.js';
 import { TRAP_TYPES, TRICKS } from './traps.js';
 import { makeRng } from './rng.js';
 import { load, save } from './store.js';
@@ -107,6 +107,10 @@ addEventListener('popstate', () => { if (!location.hash) route(); });
 function renderPage(i) {
   const page = run.pages[i];
   const last = i + 1 === run.pages.length;
+  const rng = makeRng(run.seed).fork(page.id);
+  // Page vars: one value picked per run, usable as {name} in the page's text and by its traps.
+  const varRng = rng.fork('vars');
+  const vars = Object.fromEntries(Object.entries(page.vars || {}).map(([k, options]) => [k, varRng.pick(options)]));
   const next = h('a', { class: 'continue', href: hashOf(i + 1), hidden: true, text: last ? 'Leave this website →' : 'Continue →' });
   app.replaceChildren(
     h('header', { class: 'site-head' },
@@ -117,11 +121,12 @@ function renderPage(i) {
       h('h1', { text: page.title }),
       h('div', { class: 'byline', text: page.byline }),
       page.body.map((para, k) => [h('p', { text: para }), k === 0 && h('div', { class: 'ad-slot', 'aria-hidden': 'true', text: 'ADVERTISEMENT' })]),
+      page.faq && h('section', { class: 'faq' }, page.faq.map(f => h('details', {}, h('summary', { text: f.q }), h('p', { text: template(f.a, vars) })))),
       next),
   );
 
   const reveal = () => {
-    document.body.classList.remove('blocked');
+    document.body.classList.remove('blocked', 'docked');
     next.hidden = false;
     next.focus();
   };
@@ -130,7 +135,6 @@ function renderPage(i) {
   document.body.classList.add('blocked');
   const layer = h('div', { class: 'trap-layer' }, h('div', { class: 'backdrop' }));
   app.append(layer);
-  const rng = makeRng(run.seed).fork(page.id);
   let k = 0;
   let unmount = null;
   const mountNext = () => {
@@ -144,15 +148,17 @@ function renderPage(i) {
       return;
     }
     const trap = traps[page.traps[k++]];
+    // Docked traps leave the page readable: the answer is on it.
+    document.body.classList.toggle('docked', !!TRAP_TYPES[trap.type].docked);
     let finished = false;
     const done = () => { if (!finished) { finished = true; setTimeout(() => { if (unmount === mine) mountNext(); }); } };
-    const mine = TRAP_TYPES[trap.type](layer, trap, { tunables, lists, toast, touch, rng: rng.fork(k), done });
+    const mine = TRAP_TYPES[trap.type](layer, trap, { tunables, lists, toast, touch, rng: rng.fork(k), vars, done });
     unmount = mine;
     layer.dataset.trap = trap.id;
     layer.dataset.trick = trap.trick;
   };
   mountNext();
-  cleanup = () => { unmount?.(); unmount = null; document.body.classList.remove('blocked'); };
+  cleanup = () => { unmount?.(); unmount = null; document.body.classList.remove('blocked', 'docked'); };
 }
 
 // ---------- exit ----------

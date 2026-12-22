@@ -1,13 +1,13 @@
 // Trap components. One function per trap `type`; each trap row in data/traps.json picks one.
 // Signature: (root, trap, ctx) => cleanup. Call ctx.done() when the player escapes.
-// ctx = { tunables, lists, toast, touch, rng, done }. Random rolls use ctx.rng (seeded), never Math.random.
+// ctx = { tunables, lists, toast, touch, rng, vars, done }. Random rolls use ctx.rng (seeded), never Math.random.
 
-import { h, isKeyboardClick, shake } from './dom.js';
+import { h, isKeyboardClick, shake, template } from './dom.js';
 import { makeFleer } from './flee.js';
 import { newsletter } from './traps/newsletter.js';
 import { form } from './traps/form.js';
+import { chat } from './traps/chat.js';
 
-const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 const pick = (copy, key, touch) => (touch && copy[`${key}_touch`]) || copy[key];
 
 // ---------- banner: consent banner with toggles ----------
@@ -55,7 +55,7 @@ function banner(root, trap, ctx) {
         if (others.length) {
           const back = ctx.rng.pick(others);
           back.input.checked = true;
-          ctx.toast(fill(c.relapse_toast, { name: back.name }));
+          ctx.toast(template(c.relapse_toast, { name: back.name }));
         }
       }
       sync();
@@ -223,5 +223,5 @@ function rejectRuns(btn, c, ctx) {
   };
 }
 
-export const TRAP_TYPES = { banner, popup, captcha, newsletter, form };
-export const TRICKS = { banner: ['master_toggle', 'reject_runs'], popup: ['corner_the_x'], captcha: ['audio_link'], newsletter: ['real_unsubscribe'], form: ['grey_link'] };
+export const TRAP_TYPES = { banner, popup, captcha, newsletter, form, chat };
+export const TRICKS = { banner: ['master_toggle', 'reject_runs'], popup: ['corner_the_x'], captcha: ['audio_link'], newsletter: ['real_unsubscribe'], form: ['grey_link'], chat: ['magic_phrase'] };

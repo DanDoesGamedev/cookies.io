@@ -31,3 +31,6 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-22 | Level 2 is "Bargain Burrow" (shop). `test/play.mjs` finds the current trap from `data-trap` / `data-trick` on the trap layer | One level per new trap idea | |
 | 2026-12-22 | #5 `form` type, trick `grey_link`: steps and button targets are data (`go`: next, restart, exit or a step id). Shuffling moves the buttons, never what a label does. Shortest escape is 4 clicks; a unit test fails any maze over 5 | Reading the labels must always pay off | |
 | 2026-12-22 | Level 3 is "Binge+" (streaming service). Its second maze has decoy grey links | One step harder than the first, still data only | |
+| 2026-12-22 | #6 `chat` type, trick `magic_phrase`. The phrase sits in the page's FAQ, so the chat is docked and the page behind stays sharp and scrollable (`docked` traps) | The answer has to be findable without guessing | |
+| 2026-12-22 | Pages can have `vars`: one value per name is picked from the run's seed and fills `{name}` in the text. Used for the chat phrase | Lets the daily run change the answer, so it can't be memorised | |
+| 2026-12-22 | Level 4 is "HelpHub 24/7" (support site). Its second bot no longer accepts the obvious request | Same trap, but the shortcut learned on the first bot stops working | |

@@ -99,5 +99,22 @@ async function greyLink(page) {
   assert.fail('maze not escaped in 5 steps');
 }
 
+// Ask to leave (gets dodged), find the phrase in the FAQ, say it in capitals.
+async function magicPhrase(page) {
+  const say = async text => { await page.locator('.chat-box input').fill(text); await page.keyboard.press('Enter'); };
+  const bots = page.locator('.msg.bot');
+  const before = await bots.count();
+  await say('I want to leave');
+  await bots.nth(before).waitFor();
+  let phrase = null;
+  for (const d of await page.locator('.faq details').all()) {
+    await d.locator('summary').click();
+    phrase ||= (await d.locator('p').innerText()).match(/typ\w* “(.+?)”/)?.[1];
+  }
+  assert.ok(phrase, 'the phrase must be findable in the FAQ');
+  await page.midTrap?.('faq');
+  await say(`${phrase.toUpperCase()}!!`);
+}
+
 export const solvers = { master_toggle: masterToggle, reject_runs: rejectRuns, corner_the_x: cornerTheX, audio_link: audioLink,
-  real_unsubscribe: realUnsubscribe, grey_link: greyLink };
+  real_unsubscribe: realUnsubscribe, grey_link: greyLink, magic_phrase: magicPhrase };

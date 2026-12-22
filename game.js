@@ -1,23 +1,34 @@
-// Cookies: engine. Pages and traps are data (data/*.json); trap behaviour lives in traps.js.
+// Cookies: engine. Levels, pages and traps are data (data/*.json); trap behaviour lives in traps.js.
 import { h } from './dom.js';
 import { TRAP_TYPES, TRICKS } from './traps.js';
+import { makeRng } from './rng.js';
+import { load, save } from './store.js';
+import { renderHome } from './home.js';
 
-const load = f => fetch(`data/${f}.json`).then(r => r.json());
-const [tunables, pages, trapRows, lists] = await Promise.all(['tunables', 'pages', 'traps', 'lists'].map(load));
+const fetchData = f => fetch(`data/${f}.json`).then(r => r.json());
+const [tunables, levels, pageRows, trapRows, lists] = await Promise.all(['tunables', 'levels', 'pages', 'traps', 'lists'].map(fetchData));
 const traps = Object.fromEntries(trapRows.map(t => [t.id, t]));
+const pages = Object.fromEntries(pageRows.map(p => [p.id, p]));
 
 // Data checks: fail loudly in the console, never silently.
 for (const t of trapRows) {
   if (!TRAP_TYPES[t.type]) console.error(`traps.json: "${t.id}" has unknown type "${t.type}"`);
   else if (!TRICKS[t.type].includes(t.trick)) console.error(`traps.json: "${t.id}" trick "${t.trick}" isn't handled by type "${t.type}"`);
 }
-for (const p of pages) for (const id of p.traps) if (!traps[id]) console.error(`pages.json: "${p.id}" uses missing trap "${id}"`);
+for (const p of pageRows) for (const id of p.traps) if (!traps[id]) console.error(`pages.json: "${p.id}" uses missing trap "${id}"`);
+for (const l of levels) for (const id of l.pages) if (!pages[id]) console.error(`levels.json: "${l.id}" uses missing page "${id}"`);
 
 const app = document.getElementById('app');
 const toastEl = document.getElementById('toast');
 const touch = matchMedia('(pointer: coarse)').matches;
 
-const state = { reached: 0, cleared: new Set(), start: 0, end: 0, cleanup: null };
+const progress = load('progress', { beaten: {} });
+// The level select only exists once level 1 is beaten. Until then the site opens straight into level 1.
+const homeUnlocked = () => !!progress.beaten[levels[0].id];
+const isOpen = i => i === 0 || !!progress.beaten[levels[i - 1].id];
+
+let run = null;      // { level, pages, seed, reached, cleared, start, end }; null on the level select
+let cleanup = null;  // tears down whatever trap is on screen
 
 // ---------- toast ----------
 let toastTimer = 0;
@@ -28,13 +39,15 @@ function toast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), tunables.toast_ms);
 }
 
+const hushToast = () => toastEl.classList.remove('show');
+
 // ---------- timer ----------
 const fmt = ms => {
   const s = Math.floor(ms / 1000);
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
-const elapsed = () => (state.start ? (state.end || performance.now()) - state.start : 0);
-function startTimer() { if (!state.start) state.start = performance.now(); }
+const elapsed = () => (run?.start ? (run.end || performance.now()) - run.start : 0);
+function startTimer() { if (run && !run.start) run.start = performance.now(); }
 addEventListener('pointerdown', startTimer, { capture: true });
 addEventListener('keydown', startTimer, { capture: true });
 setInterval(() => {
@@ -43,37 +56,62 @@ setInterval(() => {
 }, tunables.timer_tick_ms);
 
 // ---------- routing ----------
-const EXIT = pages.length;
 const indexOf = hash => {
-  if (hash === '#exit') return EXIT;
-  const i = pages.findIndex(p => `#${p.id}` === hash);
-  return i < 0 ? 0 : i;
+  if (hash === '#exit') return run.pages.length;
+  return Math.max(0, run.pages.findIndex(p => `#${p.id}` === hash));
 };
-const hashOf = i => (i >= EXIT ? '#exit' : `#${pages[i].id}`);
+const hashOf = i => (i >= run.pages.length ? '#exit' : `#${run.pages[i].id}`);
+
+function teardown() {
+  cleanup?.();
+  cleanup = null;
+  scrollTo(0, 0);
+}
+
+function applyTheme(theme) {
+  for (const [k, v] of Object.entries(theme)) document.body.style.setProperty(`--${k.replace(/_/g, '-')}`, v);
+}
+
+function startLevel(level) {
+  run = { level, pages: level.pages.map(id => pages[id]), seed: level.id, reached: 0, cleared: new Set(), start: 0, end: 0 };
+  applyTheme(level.theme);
+  if (location.hash === hashOf(0)) route();
+  else location.hash = hashOf(0);
+}
+
+function goHome() {
+  if (!homeUnlocked()) { startLevel(levels[0]); return; }
+  run = null;
+  hushToast();
+  teardown();
+  if (location.hash) history.pushState(null, '', location.pathname + location.search);
+  renderHome(app, { levels, isOpen, beaten: progress.beaten, play: startLevel });
+}
 
 function route() {
+  if (!run || (!location.hash && homeUnlocked())) { goHome(); return; }
   let i = indexOf(location.hash);
-  if (i > state.reached) {
+  if (i > run.reached) {
     toast('Nice try. We remember where you were 🍪');
-    i = state.reached;
+    i = run.reached;
   }
   if (location.hash !== hashOf(i)) history.replaceState(null, '', hashOf(i));
-  state.cleanup?.();
-  state.cleanup = null;
-  scrollTo(0, 0);
-  if (i === EXIT) renderExit();
+  teardown();
+  if (i === run.pages.length) renderExit();
   else renderPage(i);
 }
 addEventListener('hashchange', route);
+addEventListener('popstate', () => { if (!location.hash) route(); });
 
 // ---------- page ----------
 function renderPage(i) {
-  const page = pages[i];
-  const next = h('a', { class: 'continue', href: hashOf(i + 1), hidden: true, text: i + 1 === EXIT ? 'Leave this website →' : 'Continue reading →' });
+  const page = run.pages[i];
+  const last = i + 1 === run.pages.length;
+  const next = h('a', { class: 'continue', href: hashOf(i + 1), hidden: true, text: last ? 'Leave this website →' : 'Continue →' });
   app.replaceChildren(
     h('header', { class: 'site-head' },
-      h('div', { class: 'brand', text: page.fake_brand }),
-      h('nav', { class: 'nav', 'aria-hidden': 'true' }, ['News', 'Opinion', 'Deals', 'Cookies'].map(t => h('span', { text: t }))),
+      h('div', { class: 'brand', text: page.fake_brand || run.level.name }),
+      h('nav', { class: 'nav', 'aria-hidden': 'true' }, run.level.nav.map(t => h('span', { text: t }))),
       h('div', { class: 'clock', text: `Time on site: ${fmt(elapsed())}` })),
     h('main', { class: 'article' },
       h('h1', { text: page.title }),
@@ -87,11 +125,12 @@ function renderPage(i) {
     next.hidden = false;
     next.focus();
   };
-  if (state.cleared.has(page.id)) { reveal(); return; }
+  if (run.cleared.has(page.id)) { reveal(); return; }
 
   document.body.classList.add('blocked');
   const layer = h('div', { class: 'trap-layer' }, h('div', { class: 'backdrop' }));
   app.append(layer);
+  const rng = makeRng(run.seed).fork(page.id);
   let k = 0;
   let unmount = null;
   const mountNext = () => {
@@ -99,27 +138,37 @@ function renderPage(i) {
     unmount = null;
     if (k >= page.traps.length) {
       layer.remove();
-      state.cleared.add(page.id);
-      state.reached = Math.max(state.reached, i + 1);
+      run.cleared.add(page.id);
+      run.reached = Math.max(run.reached, i + 1);
       reveal();
       return;
     }
     const trap = traps[page.traps[k++]];
-    unmount = TRAP_TYPES[trap.type](layer, trap, { tunables, lists, toast, touch, done: () => setTimeout(mountNext) });
+    let finished = false;
+    const done = () => { if (!finished) { finished = true; setTimeout(() => { if (unmount === mine) mountNext(); }); } };
+    const mine = TRAP_TYPES[trap.type](layer, trap, { tunables, lists, toast, touch, rng: rng.fork(k), done });
+    unmount = mine;
     const el = layer.querySelector('.trap');
     el.dataset.trap = trap.id;
     el.dataset.trick = trap.trick;
   };
   mountNext();
-  state.cleanup = () => { unmount?.(); document.body.classList.remove('blocked'); };
+  cleanup = () => { unmount?.(); unmount = null; document.body.classList.remove('blocked'); };
 }
 
 // ---------- exit ----------
 function renderExit() {
-  state.end ||= performance.now();
+  hushToast();
+  run.end ||= performance.now();
+  const { level } = run;
+  const at = levels.indexOf(level);
+  const firstWin = !progress.beaten[level.id];
+  progress.beaten[level.id] = true;
+  save('progress', progress);
+
   const time = fmt(elapsed());
-  const line = `I escaped Cookies in ${time} 🍪 ${location.origin}${location.pathname}`;
-  const copy = h('button', { class: 'btn btn-primary', text: 'Copy your time' });
+  const line = `I escaped ${level.name} in ${time} 🍪 ${location.origin}${location.pathname}`;
+  const copy = h('button', { class: 'btn btn-quiet', text: 'Copy your time' });
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(line); }
     catch {
@@ -132,22 +181,26 @@ function renderExit() {
     }
     copy.textContent = 'Copied!';
   });
-  const again = h('button', { class: 'btn btn-quiet', text: 'Play again' });
-  again.addEventListener('click', () => { location.hash = ''; location.reload(); });
+  const nextLevel = levels[at + 1];
   app.replaceChildren(h('main', { class: 'exit' },
-    h('div', { class: 'big', text: 'Thanks for accepting all cookies!' }),
-    h('p', { text: 'You rejected every single one. We kept them anyway.' }),
+    h('h1', { class: 'big', text: level.exit.title }),
+    h('p', { text: level.exit.body }),
     h('div', { class: 'time', text: time }),
     h('p', { class: 'byline', text: 'Time spent escaping' }),
-    h('div', { class: 'row' }, copy, again)));
+    firstWin && nextLevel && h('p', { class: 'unlocked', text: `New site unlocked: ${nextLevel.icon} ${nextLevel.name}` }),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn btn-primary to-home', text: 'Open a new tab', onclick: goHome }),
+      nextLevel && h('button', { class: 'btn btn-quiet next-level', text: `Visit ${nextLevel.name}`, onclick: () => startLevel(nextLevel) }),
+      copy,
+      h('button', { class: 'btn btn-quiet again', text: 'Play again', onclick: () => startLevel(level) }))));
 }
 
 route();
 
 let pausedAt = 0;
 window.DDGDMenu?.setup({
-  playing: () => true,
-  title: { text: 'Cookies', blurb: 'A news site really wants you to accept its cookies. Get out without giving in.' },
+  playing: () => !!run && !run.end,
+  toTitle: goHome,
   onPause: () => { pausedAt = performance.now(); },
-  onResume: () => { const now = performance.now(); if (state.start) state.start = Math.min(now, state.start + now - pausedAt); },
+  onResume: () => { const now = performance.now(); if (run?.start) run.start = Math.min(now, run.start + now - pausedAt); },
 });

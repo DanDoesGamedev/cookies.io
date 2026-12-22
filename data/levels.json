@@ -1,0 +1,37 @@
+[
+  {
+    "id": "news",
+    "name": "BestNews™",
+    "icon": "📰",
+    "blurb": "All the news that fits between the banners.",
+    "nav": [
+      "News",
+      "Opinion",
+      "Deals",
+      "Cookies"
+    ],
+    "theme": {
+      "paper": "#f4f4f1",
+      "ink": "#1b1b1b",
+      "muted": "#5c5c5c",
+      "head": "#ffffff",
+      "head_ink": "#5c5c5c",
+      "accent": "#c8102e",
+      "cta": "#1b7a3d",
+      "cta_ink": "#ffffff",
+      "brand_font": "900 24px/1 Georgia, 'Times New Roman', serif",
+      "title_font": "700 clamp(26px, 6vw, 38px)/1.15 Georgia, 'Times New Roman', serif"
+    },
+    "exit": {
+      "title": "Thanks for accepting all cookies!",
+      "body": "You rejected every single one. We kept them anyway."
+    },
+    "pages": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+    ]
+  }
+]
